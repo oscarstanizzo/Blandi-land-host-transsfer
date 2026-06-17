@@ -45,7 +45,7 @@ export const Logo = ({ className = "h-10 w-auto", showText = true }) => {
             className="font-sub text-[10px] uppercase tracking-[0.25em] text-[#2E7D32] mt-1"
             data-testid="brand-location"
           >
-            Hamilton · Ontario
+            Etobicoke · Ontario
           </span>
         </div>
       )}

@@ -186,13 +186,13 @@ export default function ContactPage() {
                 <li className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 mt-0.5 text-[#81C784]" />
                   <div>
-                    184 King Street East<br />
-                    Hamilton, ON L8N 1B2
+                    520 The Queensway<br />
+                    Etobicoke, ON M8V 1J7
                   </div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="w-5 h-5 mt-0.5 text-[#81C784]" />
-                  <a href="tel:9055550184" data-testid="contact-phone-link">(905) 555-0184</a>
+                  <a href="tel:4165550184" data-testid="contact-phone-link">(416) 555-0184</a>
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="w-5 h-5 mt-0.5 text-[#81C784]" />
@@ -213,8 +213,8 @@ export default function ContactPage() {
             <div className="bg-white border border-[#E5E7EB] p-8" data-testid="service-area">
               <h3 className="font-heading font-bold text-xl text-black">Service Area</h3>
               <p className="mt-3 font-body text-sm text-black/75 leading-relaxed">
-                Proudly serving Hamilton and the surrounding region — including Dundas, Ancaster,
-                Stoney Creek, Waterdown, Flamborough and Hamilton Mountain.
+                Proudly serving Etobicoke and the surrounding West Toronto region — including
+                Mimico, Long Branch, New Toronto, Islington-City Centre, Rexdale, The Kingsway and Humber Bay.
               </p>
             </div>
           </aside>
@@ -226,8 +226,8 @@ export default function ContactPage() {
         <div className="tlb-container">
           <div className="border border-[#E5E7EB] overflow-hidden">
             <iframe
-              title="The Lawn Barber - Hamilton, Ontario location"
-              src="https://www.google.com/maps?q=Hamilton%2C+Ontario%2C+Canada&output=embed"
+              title="The Lawn Barber - Etobicoke, Ontario location"
+              src="https://www.google.com/maps?q=Etobicoke%2C+Ontario%2C+Canada&output=embed"
               width="100%"
               height="480"
               loading="lazy"

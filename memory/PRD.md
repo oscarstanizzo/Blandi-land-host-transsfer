@@ -1,7 +1,7 @@
 # The Lawn Barber — Product Requirements Document
 
 ## Original Problem
-Build a professional, modern, visually appealing marketing website for **The Lawn Barber**, a lawn care and landscaping business in Hamilton, Ontario, Canada. The site doubles as a Grade 12 Business Management culminating project demonstrating branding, leadership, strategic planning, and social responsibility concepts.
+Build a professional, modern, visually appealing marketing website for **The Lawn Barber**, a lawn care and landscaping business in Etobicoke, Ontario, Canada. The site doubles as a Grade 12 Business Management culminating project demonstrating branding, leadership, strategic planning, and social responsibility concepts.
 
 ## Branding
 - Name: The Lawn Barber
@@ -22,7 +22,7 @@ Build a professional, modern, visually appealing marketing website for **The Law
 5. **Careers** — 3 detailed job listings (Assistant Store Manager, Lawn Care Technician, Landscaping Crew Member) with responsibilities, qualifications, salary, benefits
 6. **Gallery** — 12 stock images with lightbox modal
 7. **Strategic Plan** — Mission, Vision, SWOT (4 quadrants), 5-year SMART goal, 3 objectives, 3 projects, 4 KPIs
-8. **Contact** — full quote form (Name, Email, Phone, Service, Message) saved to MongoDB, info card, service area, embedded Google Map of Hamilton, ON
+8. **Contact** — full quote form (Name, Email, Phone, Service, Message) saved to MongoDB, info card, service area, embedded Google Map of Etobicoke, ON
 
 ## Backend Endpoints
 - `GET /api/health` — health check
@@ -30,7 +30,7 @@ Build a professional, modern, visually appealing marketing website for **The Law
 - `GET /api/contact` — list submissions (admin/internal)
 
 ## User Personas
-- Hamilton homeowners seeking reliable weekly lawn care
+- Etobicoke homeowners seeking reliable weekly lawn care
 - Commercial property managers needing contracted maintenance
 - Job seekers looking for outdoor seasonal work
 - Grade 12 Business Management teacher / project evaluator

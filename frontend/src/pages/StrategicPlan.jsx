@@ -10,7 +10,7 @@ const SWOT = [
     bg: "#2E7D32",
     fg: "white",
     items: [
-      "Strong local Hamilton brand identity and recall",
+      "Strong local Etobicoke brand identity and recall",
       "Skilled, trained and uniformed crews",
       "Commitment to sustainability and community",
       "Reliable scheduling and consistent service quality",
@@ -23,7 +23,7 @@ const SWOT = [
     fg: "black",
     border: true,
     items: [
-      "Limited geographic coverage beyond Hamilton",
+      "Limited geographic coverage beyond Etobicoke",
       "Seasonal revenue fluctuations (summer-heavy)",
       "Small marketing budget vs. national chains",
       "Snow removal service not yet launched",
@@ -58,13 +58,13 @@ const SWOT = [
 const OBJECTIVES = [
   { icon: Users, title: "Increase Customer Acquisition", desc: "Grow new residential customer sign-ups by 30% year-over-year through targeted local marketing." },
   { icon: Wrench, title: "Expand Service Offerings", desc: "Launch snow removal in winter and irrigation services to extend revenue across all four seasons." },
-  { icon: Megaphone, title: "Strengthen Brand Awareness", desc: "Become Hamilton's #1 recalled lawn care brand through community partnerships and digital marketing." },
+  { icon: Megaphone, title: "Strengthen Brand Awareness", desc: "Become Etobicoke's #1 recalled lawn care brand through community partnerships and digital marketing." },
 ];
 
 const PROJECTS = [
   { title: "Social Media Marketing Campaign", desc: "Quarterly Instagram, TikTok and Facebook campaigns showcasing transformations and the Green Communities Program." },
   { title: "Equipment Investment", desc: "Purchase two additional commercial mowers and a dedicated landscape installation trailer to expand crew capacity." },
-  { title: "Community Partnerships", desc: "Formal partnerships with the City of Hamilton, local schools and three community garden organizations." },
+  { title: "Community Partnerships", desc: "Formal partnerships with the City of Etobicoke, local schools and three community garden organizations." },
 ];
 
 const KPIS = [
@@ -79,7 +79,7 @@ export default function StrategicPlanPage() {
     <div data-testid="strategic-plan-page">
       <PageHero
         eyebrow="Strategic Plan"
-        title="A five-year roadmap to Hamilton's #1 lawn brand."
+        title="A five-year roadmap to Etobicoke's #1 lawn brand."
         subtitle="Built on a clear mission, an ambitious SMART goal, and four KPIs that keep us accountable to customers and community."
         image="https://images.unsplash.com/photo-1655758267329-03260e74a860?w=1920&q=85"
         testid="strategic-hero"
@@ -91,13 +91,13 @@ export default function StrategicPlanPage() {
           <div className="border-l-8 border-[#2E7D32] bg-[#F6F8F5] p-10" data-testid="sp-mission">
             <div className="tlb-eyebrow mb-3">Mission</div>
             <p className="font-heading font-bold text-xl md:text-2xl text-black leading-snug">
-              To help Hamilton customers maintain beautiful, healthy, well-kept outdoor spaces through reliable service, skilled employees and environmentally responsible practices.
+              To help Etobicoke customers maintain beautiful, healthy, well-kept outdoor spaces through reliable service, skilled employees and environmentally responsible practices.
             </p>
           </div>
           <div className="border-l-8 border-black bg-[#F6F8F5] p-10" data-testid="sp-vision">
             <div className="tlb-eyebrow mb-3">Vision</div>
             <p className="font-heading font-bold text-xl md:text-2xl text-black leading-snug">
-              To become the most respected and recognizable lawn care and landscaping company in the Hamilton area through excellence, growth, and sustainable practices.
+              To become the most respected and recognizable lawn care and landscaping company in the Etobicoke area through excellence, growth, and sustainable practices.
             </p>
           </div>
         </div>
@@ -143,7 +143,7 @@ export default function StrategicPlanPage() {
           <SectionHeader eyebrow="SMART Goal" title="Our 5-year commitment." />
           <div className="mt-10 bg-[#2E7D32] text-white p-10 md:p-14 border-l-8 border-black" data-testid="smart-goal-card">
             <p className="font-heading font-bold text-2xl md:text-4xl leading-tight">
-              Within five years, The Lawn Barber will <span className="text-[#81C784]">double its customer base</span>, expand services throughout Hamilton, <span className="text-[#81C784]">increase annual revenue by 40%</span>, and maintain a customer satisfaction rating of <span className="text-[#81C784]">at least 90%</span>.
+              Within five years, The Lawn Barber will <span className="text-[#81C784]">double its customer base</span>, expand services throughout Etobicoke, <span className="text-[#81C784]">increase annual revenue by 40%</span>, and maintain a customer satisfaction rating of <span className="text-[#81C784]">at least 90%</span>.
             </p>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-10 pt-10 border-t border-white/20">
               {[

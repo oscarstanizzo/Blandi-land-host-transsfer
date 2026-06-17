@@ -23,7 +23,7 @@ const SERVICES = [
 
 const STATS = [
   { value: "10+", label: "Years of Combined Experience" },
-  { value: "500+", label: "Hamilton Lawns Served" },
+  { value: "500+", label: "Etobicoke Lawns Served" },
   { value: "98%", label: "Customer Satisfaction" },
   { value: "1 Tree", label: "Planted Per 10 New Clients" },
 ];
@@ -31,19 +31,19 @@ const STATS = [
 const TESTIMONIALS = [
   {
     name: "Sarah M.",
-    location: "Dundas, ON",
+    location: "Mimico, ON",
     quote:
       "Hands-down the most reliable lawn crew we've ever hired. They show up on time and the cut is razor-sharp every single week.",
   },
   {
     name: "James K.",
-    location: "Ancaster, ON",
+    location: "The Kingsway, ON",
     quote:
       "Beyond the great work, I love that 10% of new clients results in a tree planted in our community. Excellent values.",
   },
   {
     name: "Patricia L.",
-    location: "Hamilton Mountain",
+    location: "Long Branch",
     quote:
       "Switched from a big chain — The Lawn Barber's pricing is fair, the team is friendly, and my lawn has never looked better.",
   },
@@ -72,7 +72,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 bg-[#2E7D32] text-white px-4 py-2 mb-6">
               <MapPin className="w-4 h-4 text-[#81C784]" />
               <span className="font-sub font-semibold text-xs uppercase tracking-[0.3em]">
-                Hamilton · Ontario
+                Etobicoke · Ontario
               </span>
             </div>
             <h1
@@ -87,7 +87,7 @@ export default function HomePage() {
               data-testid="hero-subtitle"
             >
               Professional lawn care with a commitment to greener communities. Sharp cuts, clean
-              edges and a sustainable approach — proudly serving Hamilton homes and businesses.
+              edges and a sustainable approach — proudly serving Etobicoke homes and businesses.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Link to="/contact" className="tlb-btn-primary" data-testid="hero-quote-cta">
@@ -105,7 +105,7 @@ export default function HomePage() {
                   <Star key={i} className="w-4 h-4 fill-[#81C784] text-[#81C784]" />
                 ))}
               </div>
-              <span className="text-white/80">Rated 5.0 by Hamilton homeowners</span>
+              <span className="text-white/80">Rated 5.0 by Etobicoke homeowners</span>
             </div>
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function HomePage() {
             <SectionHeader
               eyebrow="The Barber Difference"
               title="Professional Lawn Care with a Commitment to Greener Communities."
-              subtitle="We treat every lawn like a fresh haircut: precise, consistent, and finished with care. Behind every blade is a team that takes pride in clean lines, sharp results, and helping Hamilton grow greener — one yard at a time."
+              subtitle="We treat every lawn like a fresh haircut: precise, consistent, and finished with care. Behind every blade is a team that takes pride in clean lines, sharp results, and helping Etobicoke grow greener — one yard at a time."
               testid="promo-header"
             />
             <ul className="mt-8 space-y-3 font-body text-base text-black/85">
@@ -213,7 +213,7 @@ export default function HomePage() {
               <Leaf className="w-4 h-4" /> Green Communities Program
             </div>
             <h2 className="font-heading font-bold text-3xl md:text-5xl leading-tight">
-              For every 10 new customers, we plant 1 tree in Hamilton.
+              For every 10 new customers, we plant 1 tree in Etobicoke.
             </h2>
             <p className="mt-5 font-body text-white/85 max-w-xl leading-relaxed">
               It's our way of giving back. Cleaner air, cooler streets, stronger neighbourhoods —
@@ -236,7 +236,7 @@ export default function HomePage() {
       <section className="tlb-section bg-white" data-testid="testimonials-section">
         <div className="tlb-container">
           <SectionHeader
-            eyebrow="What Hamilton Says"
+            eyebrow="What Etobicoke Says"
             title="A reputation built one lawn at a time."
             align="center"
           />

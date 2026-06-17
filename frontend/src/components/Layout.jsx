@@ -30,10 +30,10 @@ export const Layout = ({ children }) => {
         <div className="tlb-container py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-5 font-sub">
             <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#81C784]" /> Hamilton, Ontario
+              <MapPin className="w-3.5 h-3.5 text-[#81C784]" /> Etobicoke, Ontario
             </span>
             <span className="hidden sm:flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-[#81C784]" /> (905) 555-0184
+              <Phone className="w-3.5 h-3.5 text-[#81C784]" /> (416) 555-0184
             </span>
             <span className="hidden md:flex items-center gap-1.5">
               <Mail className="w-3.5 h-3.5 text-[#81C784]" /> hello@thelawnbarber.ca
@@ -137,7 +137,7 @@ export const Layout = ({ children }) => {
             </div>
             <p className="mt-5 font-body text-sm leading-relaxed text-white/85 max-w-xs">
               Professional lawn care and landscaping with a commitment to greener communities in
-              Hamilton, Ontario.
+              Etobicoke, Ontario.
             </p>
             <div className="flex gap-3 mt-5">
               <a href="#" aria-label="Facebook" className="p-2 border border-white/30 hover:bg-white hover:text-[#2E7D32] transition" data-testid="social-facebook">
@@ -189,10 +189,10 @@ export const Layout = ({ children }) => {
             <ul className="space-y-3 font-body text-sm text-white/85">
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 mt-0.5 text-[#81C784]" />
-                184 King Street East,<br />Hamilton, ON L8N 1B2
+                520 The Queensway,<br />Etobicoke, ON M8V 1J7
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#81C784]" /> (905) 555-0184
+                <Phone className="w-4 h-4 text-[#81C784]" /> (416) 555-0184
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#81C784]" /> hello@thelawnbarber.ca

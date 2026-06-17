@@ -5,8 +5,8 @@ import { PageHero } from "../components/PageHero";
 import { SectionHeader } from "../components/SectionHeader";
 
 const PILLARS = [
-  { icon: Trees, title: "Tree Planting Initiative", desc: "For every 10 new customers, we plant 1 tree in Hamilton's parks, schoolyards or neighbourhood green spaces." },
-  { icon: Users, title: "Community Involvement", desc: "We partner with local schools, community centres and the City of Hamilton for clean-up days and green events." },
+  { icon: Trees, title: "Tree Planting Initiative", desc: "For every 10 new customers, we plant 1 tree in Etobicoke's parks, schoolyards or neighbourhood green spaces." },
+  { icon: Users, title: "Community Involvement", desc: "We partner with local schools, community centres and the City of Etobicoke for clean-up days and green events." },
   { icon: Leaf, title: "Environmental Responsibility", desc: "Battery-powered tools, native plant recommendations and water-wise landscaping reduce environmental impact." },
   { icon: Heart, title: "Customer Benefit", desc: "Every customer becomes part of the program — your lawn directly contributes to greener neighbourhoods." },
 ];
@@ -29,7 +29,7 @@ export default function CommunityPage() {
             <SectionHeader
               eyebrow="Green Communities Program"
               title="For every 10 new customers, we plant 1 tree."
-              subtitle="It's our way of leading by example. When you choose The Lawn Barber, you're not just choosing a sharper lawn — you're investing in a stronger, cooler, more sustainable Hamilton."
+              subtitle="It's our way of leading by example. When you choose The Lawn Barber, you're not just choosing a sharper lawn — you're investing in a stronger, cooler, more sustainable Etobicoke."
             />
             <div className="mt-8 bg-[#2E7D32] text-white p-8 border-l-8 border-black">
               <p className="font-heading font-bold text-2xl leading-snug">
@@ -49,7 +49,7 @@ export default function CommunityPage() {
             />
             <div className="absolute -bottom-6 -right-6 bg-white border-l-8 border-[#2E7D32] p-6 max-w-xs shadow-lg hidden md:block">
               <div className="font-heading font-extrabold text-4xl text-[#2E7D32]">120+</div>
-              <div className="font-sub text-sm text-black/80 mt-1">Trees planted across Hamilton since launch.</div>
+              <div className="font-sub text-sm text-black/80 mt-1">Trees planted across Etobicoke since launch.</div>
             </div>
           </div>
         </div>
@@ -102,7 +102,7 @@ export default function CommunityPage() {
         <div className="tlb-container text-center max-w-2xl mx-auto">
           <SectionHeader
             eyebrow="Join the Movement"
-            title="Choose a sharper lawn. Plant a stronger Hamilton."
+            title="Choose a sharper lawn. Plant a stronger Etobicoke."
             align="center"
           />
           <div className="mt-8 flex justify-center">

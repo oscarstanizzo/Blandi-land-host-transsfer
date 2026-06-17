@@ -53,7 +53,7 @@ const SERVICES = [
     icon: Snowflake,
     title: "Snow Removal",
     image: "https://images.unsplash.com/photo-1772283626611-baf3e8d49ed4?w=900&q=85",
-    desc: "Coming soon — winter property care for driveways, walkways and commercial lots across Hamilton.",
+    desc: "Coming soon — winter property care for driveways, walkways and commercial lots across Etobicoke.",
     bullets: ["Future service", "Driveway & walkway", "Salt & de-icing"],
     comingSoon: true,
   },

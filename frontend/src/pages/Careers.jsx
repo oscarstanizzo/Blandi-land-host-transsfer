@@ -7,10 +7,10 @@ import { SectionHeader } from "../components/SectionHeader";
 const JOBS = [
   {
     title: "Assistant Store Manager",
-    type: "Full-Time · Hamilton, ON",
+    type: "Full-Time · Etobicoke, ON",
     salary: "$52,000 – $62,000 / year",
     summary:
-      "Support the Store Manager in daily operations of The Lawn Barber's Hamilton office and yard, including scheduling, customer relations, inventory and crew leadership.",
+      "Support the Store Manager in daily operations of The Lawn Barber's Etobicoke office and yard, including scheduling, customer relations, inventory and crew leadership.",
     responsibilities: [
       "Oversee daily scheduling of lawn care crews and equipment",
       "Lead customer service and respond to client inquiries",
@@ -34,10 +34,10 @@ const JOBS = [
   },
   {
     title: "Lawn Care Technician",
-    type: "Seasonal Full-Time · Hamilton, ON",
+    type: "Seasonal Full-Time · Etobicoke, ON",
     salary: "$22 – $26 / hour",
     summary:
-      "Hands-on role delivering high-quality mowing, edging, trimming and lawn treatments at residential and commercial properties across Hamilton.",
+      "Hands-on role delivering high-quality mowing, edging, trimming and lawn treatments at residential and commercial properties across Etobicoke.",
     responsibilities: [
       "Operate commercial mowers, trimmers and blowers safely",
       "Apply fertilizers and weed treatments per safety protocols",
@@ -61,10 +61,10 @@ const JOBS = [
   },
   {
     title: "Landscaping Crew Member",
-    type: "Seasonal Full-Time · Hamilton, ON",
+    type: "Seasonal Full-Time · Etobicoke, ON",
     salary: "$20 – $24 / hour",
     summary:
-      "Support landscaping projects including garden installation, sod laying, mulching, hardscape prep and seasonal clean-ups across the Hamilton region.",
+      "Support landscaping projects including garden installation, sod laying, mulching, hardscape prep and seasonal clean-ups across the Etobicoke region.",
     responsibilities: [
       "Assist with garden design installations and plantings",
       "Lay sod, spread mulch and prepare soil beds",
@@ -94,7 +94,7 @@ export default function CareersPage() {
       <PageHero
         eyebrow="Careers"
         title="Sharpen your career, outdoors."
-        subtitle="Join a Hamilton crew that takes pride in clean cuts, clean trucks and a cleaner planet. We invest in our people first."
+        subtitle="Join a Etobicoke crew that takes pride in clean cuts, clean trucks and a cleaner planet. We invest in our people first."
         image="https://images.pexels.com/photos/28965891/pexels-photo-28965891.jpeg"
         testid="careers-hero"
       />

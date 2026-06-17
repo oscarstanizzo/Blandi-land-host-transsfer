@@ -17,8 +17,8 @@ export default function AboutPage() {
     <div data-testid="about-page">
       <PageHero
         eyebrow="About Us"
-        title="Hamilton's Local Lawn Specialists."
-        subtitle="A family-rooted lawn care and landscaping company serving residential and commercial clients across the Hamilton region."
+        title="Etobicoke's Local Lawn Specialists."
+        subtitle="A family-rooted lawn care and landscaping company serving residential and commercial clients across the Etobicoke region."
         image="https://images.unsplash.com/photo-1734079692160-fcbe4be6ab96?crop=entropy&cs=srgb&fm=jpg&q=85&w=1920"
         testid="about-hero"
       />
@@ -29,14 +29,14 @@ export default function AboutPage() {
           <div className="lg:col-span-2">
             <SectionHeader
               eyebrow="Our Story"
-              title="Born in Hamilton. Rooted in service."
+              title="Born in Etobicoke. Rooted in service."
             />
           </div>
           <div className="lg:col-span-3 space-y-5 font-body text-base md:text-lg text-black/80 leading-relaxed">
             <p>
               The Lawn Barber was founded on a simple idea: lawn care should feel as polished as a
               barber's haircut — precise, consistent and personal. From day one, we've worked
-              alongside homeowners, property managers and small businesses across Hamilton to
+              alongside homeowners, property managers and small businesses across Etobicoke to
               deliver outdoor spaces they can be proud of.
             </p>
             <p>
@@ -53,11 +53,11 @@ export default function AboutPage() {
           <div className="bg-white border-l-8 border-[#2E7D32] p-10" data-testid="mission-card">
             <div className="tlb-eyebrow mb-3">Mission Statement</div>
             <h3 className="font-heading font-bold text-2xl md:text-3xl text-black leading-tight">
-              Helping Hamilton maintain beautiful, healthy, well-kept outdoor spaces.
+              Helping Etobicoke maintain beautiful, healthy, well-kept outdoor spaces.
             </h3>
             <p className="mt-5 font-body text-black/75 leading-relaxed">
               The Lawn Barber offers lawn maintenance and landscaping services to both residential
-              and business clients in the Hamilton region. Our mission is to help customers
+              and business clients in the Etobicoke region. Our mission is to help customers
               maintain beautiful, healthy, and well-kept outdoor spaces through reliable service,
               skilled employees, and environmentally responsible practices.
             </p>
@@ -67,11 +67,11 @@ export default function AboutPage() {
               Vision Statement
             </div>
             <h3 className="font-heading font-bold text-2xl md:text-3xl leading-tight">
-              The most respected lawn care brand in Hamilton.
+              The most respected lawn care brand in Etobicoke.
             </h3>
             <p className="mt-5 font-body text-white/90 leading-relaxed">
               The Lawn Barber strives to establish itself as the most respected and recognizable
-              lawn care and landscaping company in the Hamilton area by providing excellent
+              lawn care and landscaping company in the Etobicoke area by providing excellent
               services, broadening its client base, and adopting sustainable landscaping practices
               that benefit both customers and the environment.
             </p>
