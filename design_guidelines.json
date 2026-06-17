@@ -1,0 +1,145 @@
+{
+  "project_context": {
+    "business_name": "The Lawn Barber",
+    "tagline": "Where Every Lawn Gets a Fresh Cut",
+    "location": "Hamilton, Ontario, Canada",
+    "purpose": "Grade 12 Business Management Culminating Project / Real-world landscaping company site",
+    "theme": "Light Theme",
+    "archetype": "1_organic_and_earthy",
+    "design_philosophy": "Modern, fresh, clean, high-contrast, plenty of whitespace, sharp lines reflecting the 'Barber/Fresh Cut' pun."
+  },
+  "colors": {
+    "palette": {
+      "primary": "#2E7D32",
+      "secondary": "#81C784",
+      "black": "#000000",
+      "white": "#FFFFFF",
+      "surface_gray": "#F9FAFB",
+      "border_gray": "#E5E7EB"
+    },
+    "rules": {
+      "background": "Primary backgrounds must be #FFFFFF or #F9FAFB for high contrast.",
+      "text": "Main text must be #000000. Text on primary buttons/dark sections must be #FFFFFF.",
+      "buttons": "Default background #2E7D32, hover background #81C784. Text #FFFFFF.",
+      "accents": "Use #81C784 for subtle highlights, icons, or active states."
+    }
+  },
+  "typography": {
+    "fonts": {
+      "headings": "Montserrat",
+      "subheadings": "Poppins",
+      "body": "Open Sans"
+    },
+    "rules": {
+      "h1": "font-sans font-bold tracking-tighter text-5xl md:text-6xl text-[#000000]",
+      "h2": "font-sans font-bold tracking-tight text-3xl md:text-4xl text-[#000000]",
+      "h3": "font-sans font-semibold tracking-tight text-xl md:text-2xl text-[#000000]",
+      "body": "font-sans font-normal leading-relaxed text-base text-[#000000] opacity-80",
+      "buttons_nav": "font-sans font-semibold tracking-wide uppercase text-sm"
+    },
+    "setup_instructions": "Add Montserrat, Poppins, and Open Sans from Google Fonts via next/font or standard HTML <link>."
+  },
+  "layout_and_spacing": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "section_padding": "py-20 md:py-32",
+    "whitespace": "Generous use of padding. Avoid cramming elements. Use gap-8 to gap-16 in grids.",
+    "shapes": "To play on the 'Barber/Fresh Cut' idea, use sharp corners (rounded-none) or very subtle rounding (rounded-sm) rather than large pill shapes. It feels more precise and professional."
+  },
+  "components_strategy": {
+    "buttons": "Flat, sharp corners. Solid primary color. Add `data-testid` to all. Hover state must shift color to #81C784.",
+    "cards": "Use flat #FFFFFF backgrounds with a delicate 1px border (#E5E7EB). Hover lifts up (-translate-y-1) and adds shadow-lg.",
+    "navigation": "Sticky white header (backdrop-blur-xl bg-white/90), z-50. Black links. Dark Green (#2E7D32) CTA button. Hamburger menu for mobile.",
+    "footer": "Dark Green (#2E7D32) background, White (#FFFFFF) text. High contrast, large spacing.",
+    "forms": "Shadcn input and textarea with sharp borders (rounded-none). Generous padding."
+  },
+  "pages_and_structure": [
+    {
+      "name": "Home",
+      "path": "/",
+      "sections": [
+        "Hero: Full-width high-quality image with bg-black/40 overlay. Huge Montserrat H1, Poppins subtitle. 'Get a Quote' CTA.",
+        "Value Prop: The Barber Difference (Precision, Cleanliness, Speed)",
+        "Services Grid: 3-4 main services with icons",
+        "Testimonials/Trust Bar",
+        "Footer"
+      ]
+    },
+    {
+      "name": "About Us",
+      "path": "/about",
+      "sections": [
+        "Story: The Lawn Barber origins (Hamilton, ON)",
+        "Values: Precision, Community, Sustainability",
+        "Team: The 'Barbers' of the yard"
+      ]
+    },
+    {
+      "name": "Services",
+      "path": "/services",
+      "sections": [
+        "Grid of specific services: Mowing, Trimming, Edging, Fertilizing, Seasonal Cleanups."
+      ]
+    },
+    {
+      "name": "Leadership & Community",
+      "path": "/community",
+      "sections": [
+        "Green Communities Program: How The Lawn Barber gives back to Hamilton.",
+        "Leadership Bios"
+      ]
+    },
+    {
+      "name": "Careers",
+      "path": "/careers",
+      "sections": [
+        "Why work with us",
+        "Open Positions (Job Listings cards)"
+      ]
+    },
+    {
+      "name": "Gallery",
+      "path": "/gallery",
+      "sections": [
+        "Before & Afters / High-quality imagery in a masonry or 'Tetris' bento grid."
+      ]
+    },
+    {
+      "name": "Strategic Plan",
+      "path": "/strategic-plan",
+      "sections": [
+        "Grade 12 Business requirements: SWOT Analysis, SMART Goals, Target Market."
+      ]
+    },
+    {
+      "name": "Contact",
+      "path": "/contact",
+      "sections": [
+        "Contact form (Name, Email, Service Requested, Message)",
+        "Hamilton location / Embedded Map or visual map representation",
+        "Phone, Email, Hours"
+      ]
+    }
+  ],
+  "media": {
+    "hero_home": "https://images.unsplash.com/photo-1558904541-efa843a96f01?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwyfHxsYXduJTIwY2FyZSUyMHByb2Zlc3Npb25hbHxlbnwwfHx8fDE3ODE3MjE1OTd8MA&ixlib=rb-4.1.0&q=85",
+    "services_1": "https://images.unsplash.com/photo-1458245201577-fc8a130b8829?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwxfHxtb3dpbmclMjBsYXdufGVufDB8fHx8MTc4MTcyMTU5OHww&ixlib=rb-4.1.0&q=85",
+    "services_2": "https://images.unsplash.com/photo-1592595896616-c37162298647?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwzfHxsYW5kc2NhcGluZyUyMGhvbWV8ZW58MHx8fHwxNzgxNzIxNTk3fDA&ixlib=rb-4.1.0&q=85",
+    "about_team": "https://images.unsplash.com/photo-1734079692160-fcbe4be6ab96?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODh8MHwxfHNlYXJjaHwxfHxsYXduJTIwY2FyZSUyMHByb2Zlc3Npb25hbHxlbnwwfHx8fDE3ODE3MjE1OTd8MA&ixlib=rb-4.1.0&q=85",
+    "gardener_portrait": "https://images.pexels.com/photos/28965891/pexels-photo-28965891.jpeg",
+    "gallery_images": [
+      "https://images.unsplash.com/photo-1625766924110-efbb2db1d1d0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwxfHxiZWF1dGlmdWwlMjBsYXduJTIwZ2FyZGVufGVufDB8fHx8MTc4MTcyMTU5OHww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1774268502954-5eaa71c76147?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHw0fHxiZWF1dGlmdWwlMjBsYXduJTIwZ2FyZGVufGVufDB8fHx8MTc4MTcyMTU5OHww&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1655758267329-03260e74a860?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwyfHxsYW5kc2NhcGluZyUyMGhvbWV8ZW58MHx8fHwxNzgxNzIxNTk3fDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1647664876984-611e1666dc83?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzF8MHwxfHNlYXJjaHwxfHxsYW5kc2NhcGluZyUyMGhvbWV8ZW58MHx8fHwxNzgxNzIxNTk3fDA&ixlib=rb-4.1.0&q=85",
+      "https://images.unsplash.com/photo-1771749372380-ac5248a2d183?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2Mzl8MHwxfHNlYXJjaHwyfHxiZWF1dGlmdWwlMjBsYXduJTIwZ2FyZGVufGVufDB8fHx8MTc4MTcyMTU5OHww&ixlib=rb-4.1.0&q=85"
+    ]
+  },
+  "instructions_to_main_agent": [
+    "You MUST use HTML and standard Tailwind classes for page layouts. Shadcn is for interactive bits only.",
+    "Do NOT use 'Inter'. Import Montserrat, Poppins, and Open Sans. Use them strictly as defined.",
+    "Strict color palette: Do not introduce gray shades that clash. Stick to #2E7D32, #81C784, #000000, #FFFFFF.",
+    "Use Lucide-React for icons. MapPin, Phone, Mail, Scissors, Grass, Check, Leaf.",
+    "All interactive elements (buttons, links, inputs) MUST have a `data-testid` attribute (e.g., `data-testid='hero-cta-button'`).",
+    "Ensure 100% mobile responsiveness."
+  ]
+}
