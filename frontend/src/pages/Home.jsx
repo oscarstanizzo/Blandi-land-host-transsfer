@@ -45,7 +45,7 @@ const TESTIMONIALS = [
     name: "Patricia L.",
     location: "Long Branch",
     quote:
-      "Switched from a big chain — The Lawn Barber's pricing is fair, the team is friendly, and my lawn has never looked better.",
+      "Switched from a big chain — Blandi Land's pricing is fair, the team is friendly, and my lawn has never looked better.",
   },
 ];
 

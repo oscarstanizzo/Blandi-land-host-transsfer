@@ -1,10 +1,10 @@
-# The Lawn Barber — Product Requirements Document
+# Blandi Land — Product Requirements Document
 
 ## Original Problem
-Build a professional, modern, visually appealing marketing website for **The Lawn Barber**, a lawn care and landscaping business in Etobicoke, Ontario, Canada. The site doubles as a Grade 12 Business Management culminating project demonstrating branding, leadership, strategic planning, and social responsibility concepts.
+Build a professional, modern, visually appealing marketing website for **Blandi Land**, a lawn care and landscaping business in Etobicoke, Ontario, Canada. The site doubles as a Grade 12 Business Management culminating project demonstrating branding, leadership, strategic planning, and social responsibility concepts.
 
 ## Branding
-- Name: The Lawn Barber
+- Name: Blandi Land
 - Tagline: "Where Every Lawn Gets a Fresh Cut"
 - Colors: #2E7D32 (dark green), #81C784 (light green), #000000, #FFFFFF
 - Fonts: Montserrat (H1/H2), Poppins (subheadings), Open Sans (body)

@@ -76,7 +76,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-heading font-bold text-xl text-black">Quote request received!</h3>
                     <p className="font-body text-black/75 mt-1">
-                      Thanks for reaching out — a member of The Lawn Barber team will get back to you within 24 hours.
+                      Thanks for reaching out — a member of Blandi Land team will get back to you within 24 hours.
                     </p>
                     <button
                       type="button"
@@ -196,7 +196,7 @@ export default function ContactPage() {
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="w-5 h-5 mt-0.5 text-[#81C784]" />
-                  <a href="mailto:hello@thelawnbarber.ca" data-testid="contact-email-link">hello@thelawnbarber.ca</a>
+                  <a href="mailto:hello@blandiland.ca" data-testid="contact-email-link">hello@blandiland.ca</a>
                 </li>
                 <li className="flex items-start gap-3">
                   <Clock className="w-5 h-5 mt-0.5 text-[#81C784]" />
@@ -226,7 +226,7 @@ export default function ContactPage() {
         <div className="tlb-container">
           <div className="border border-[#E5E7EB] overflow-hidden">
             <iframe
-              title="The Lawn Barber - Etobicoke, Ontario location"
+              title="Blandi Land - Etobicoke, Ontario location"
               src="https://www.google.com/maps?q=Etobicoke%2C+Ontario%2C+Canada&output=embed"
               width="100%"
               height="480"

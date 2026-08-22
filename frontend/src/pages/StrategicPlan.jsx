@@ -143,7 +143,7 @@ export default function StrategicPlanPage() {
           <SectionHeader eyebrow="SMART Goal" title="Our 5-year commitment." />
           <div className="mt-10 bg-[#2E7D32] text-white p-10 md:p-14 border-l-8 border-black" data-testid="smart-goal-card">
             <p className="font-heading font-bold text-2xl md:text-4xl leading-tight">
-              Within five years, The Lawn Barber will <span className="text-[#81C784]">double its customer base</span>, expand services throughout Etobicoke, <span className="text-[#81C784]">increase annual revenue by 40%</span>, and maintain a customer satisfaction rating of <span className="text-[#81C784]">at least 90%</span>.
+              Within five years, Blandi Land will <span className="text-[#81C784]">double its customer base</span>, expand services throughout Etobicoke, <span className="text-[#81C784]">increase annual revenue by 40%</span>, and maintain a customer satisfaction rating of <span className="text-[#81C784]">at least 90%</span>.
             </p>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-10 pt-10 border-t border-white/20">
               {[

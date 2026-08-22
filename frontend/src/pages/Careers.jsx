@@ -10,7 +10,7 @@ const JOBS = [
     type: "Full-Time · Etobicoke, ON",
     salary: "$52,000 – $62,000 / year",
     summary:
-      "Support the Store Manager in daily operations of The Lawn Barber's Etobicoke office and yard, including scheduling, customer relations, inventory and crew leadership.",
+      "Support the Store Manager in daily operations of Blandi Land's Etobicoke office and yard, including scheduling, customer relations, inventory and crew leadership.",
     responsibilities: [
       "Oversee daily scheduling of lawn care crews and equipment",
       "Lead customer service and respond to client inquiries",
@@ -81,7 +81,7 @@ const JOBS = [
     ],
     benefits: [
       "Training in landscape design and installation",
-      "Pathway to promotion within The Lawn Barber",
+      "Pathway to promotion within Blandi Land",
       "Daily lunch stipend on long-haul jobs",
       "Friendly, supportive crew culture",
     ],
@@ -181,8 +181,8 @@ export default function CareersPage() {
                 <Link to="/contact" className="tlb-btn-primary" data-testid={`apply-${i}`}>
                   Apply Now <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a href="mailto:careers@thelawnbarber.ca" className="inline-flex items-center gap-2 font-sub font-semibold text-sm text-black hover:text-[#2E7D32]">
-                  <Mail className="w-4 h-4" /> careers@thelawnbarber.ca
+                <a href="mailto:careers@blandiland.ca" className="inline-flex items-center gap-2 font-sub font-semibold text-sm text-black hover:text-[#2E7D32]">
+                  <Mail className="w-4 h-4" /> careers@blandiland.ca
                 </a>
               </div>
             </article>

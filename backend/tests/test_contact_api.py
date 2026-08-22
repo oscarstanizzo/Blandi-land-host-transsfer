@@ -1,4 +1,4 @@
-"""Backend API tests for The Lawn Barber"""
+"""Backend API tests for Blandi Land"""
 import os
 import uuid
 import pytest

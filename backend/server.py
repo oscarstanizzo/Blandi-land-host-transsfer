@@ -18,7 +18,7 @@ mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
 db = client[os.environ['DB_NAME']]
 
-app = FastAPI(title="The Lawn Barber API")
+app = FastAPI(title="Blandi Land API")
 api_router = APIRouter(prefix="/api")
 
 
@@ -46,7 +46,7 @@ class ContactSubmission(BaseModel):
 # ---------- Routes ----------
 @api_router.get("/")
 async def root():
-    return {"message": "The Lawn Barber API is running"}
+    return {"message": "Blandi Land API is running"}
 
 
 @api_router.get("/health")

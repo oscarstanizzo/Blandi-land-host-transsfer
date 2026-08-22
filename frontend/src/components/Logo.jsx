@@ -1,5 +1,9 @@
 import React from "react";
 
+// NOTE: Placeholder logo for Blandi Land. When the client's real logo file
+// arrives, replace the <svg>...</svg> mark below with an <img src="..." />
+// (or new SVG paths). Keep the wrapper <div>, brand-name span, and location
+// span so the header/footer layout remains identical.
 export const Logo = ({ className = "h-10 w-auto", showText = true }) => {
   return (
     <div className={`flex items-center gap-3 ${className}`} data-testid="brand-logo">
@@ -7,7 +11,7 @@ export const Logo = ({ className = "h-10 w-auto", showText = true }) => {
         viewBox="0 0 64 64"
         xmlns="http://www.w3.org/2000/svg"
         className="h-10 w-10 flex-shrink-0"
-        aria-label="The Lawn Barber Logo"
+        aria-label="Blandi Land Logo"
       >
         {/* Outer ring */}
         <circle cx="32" cy="32" r="30" fill="#2E7D32" />
@@ -39,7 +43,7 @@ export const Logo = ({ className = "h-10 w-auto", showText = true }) => {
             className="font-heading font-extrabold text-[#000] text-lg tracking-tight"
             data-testid="brand-name"
           >
-            THE LAWN BARBER
+            BLANDI LAND
           </span>
           <span
             className="font-sub text-[10px] uppercase tracking-[0.25em] text-[#2E7D32] mt-1"

@@ -36,7 +36,7 @@ export const Layout = ({ children }) => {
               <Phone className="w-3.5 h-3.5 text-[#81C784]" /> (416) 555-0184
             </span>
             <span className="hidden md:flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-[#81C784]" /> hello@thelawnbarber.ca
+              <Mail className="w-3.5 h-3.5 text-[#81C784]" /> hello@blandiland.ca
             </span>
           </div>
           <div className="hidden sm:block font-sub uppercase tracking-widest text-[10px] text-[#81C784]">
@@ -195,14 +195,14 @@ export const Layout = ({ children }) => {
                 <Phone className="w-4 h-4 text-[#81C784]" /> (416) 555-0184
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#81C784]" /> hello@thelawnbarber.ca
+                <Mail className="w-4 h-4 text-[#81C784]" /> hello@blandiland.ca
               </li>
             </ul>
           </div>
         </div>
         <div className="border-t border-white/15">
           <div className="tlb-container py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-body text-white/70">
-            <span>© {new Date().getFullYear()} The Lawn Barber. All rights reserved.</span>
+            <span>© {new Date().getFullYear()} Blandi Land. All rights reserved.</span>
             <span className="uppercase tracking-widest text-[#81C784]">
               Where Every Lawn Gets a Fresh Cut
             </span>

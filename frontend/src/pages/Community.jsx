@@ -29,7 +29,7 @@ export default function CommunityPage() {
             <SectionHeader
               eyebrow="Green Communities Program"
               title="For every 10 new customers, we plant 1 tree."
-              subtitle="It's our way of leading by example. When you choose The Lawn Barber, you're not just choosing a sharper lawn — you're investing in a stronger, cooler, more sustainable Etobicoke."
+              subtitle="It's our way of leading by example. When you choose Blandi Land, you're not just choosing a sharper lawn — you're investing in a stronger, cooler, more sustainable Etobicoke."
             />
             <div className="mt-8 bg-[#2E7D32] text-white p-8 border-l-8 border-black">
               <p className="font-heading font-bold text-2xl leading-snug">
@@ -37,7 +37,7 @@ export default function CommunityPage() {
                 week."
               </p>
               <div className="mt-4 font-sub text-sm uppercase tracking-widest text-[#81C784]">
-                The Lawn Barber Leadership Team
+                Blandi Land Leadership Team
               </div>
             </div>
           </div>
