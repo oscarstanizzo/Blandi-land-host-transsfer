@@ -221,3 +221,13 @@ Production build re-measured after all of the above
 NOTE: measuring CLS against the *dev server* shows ~0.9 — that is a CRA
 artifact (dev injects the CSS through JS, so the shell paints unstyled for a
 moment). Only trust `yarn build` + a static server for these numbers.
+
+## 2026-06-23 — service area map
+
+Replaced the Google Maps iframe with a Leaflet map (`components/ServiceAreaMap.jsx`,
+lazy-loaded so leaflet stays out of the main bundle). A Google embed can only
+outline one municipality, so it could never show Toronto *and* Mississauga —
+this draws one red dashed boundary around the whole service area over CARTO
+light tiles, with a translucent forest-green fill and scroll-wheel zoom off.
+`SERVICE_AREA` holds the polygon; it is an approximation for illustration, so
+keep the "approximate area we cover" caption underneath it whenever it is shown.

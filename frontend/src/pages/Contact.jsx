@@ -1,8 +1,13 @@
-import React from "react";
+import React, { Suspense, lazy } from "react";
 import { MapPin, Phone, Mail, Clock, Instagram, Check } from "lucide-react";
 import { PageHero } from "../components/PageHero";
 import { Reveal } from "../components/Reveal";
 import { EMAIL, PHONE_DISPLAY, PHONE_HREF, INSTAGRAM, QUOTE_MAILTO } from "../lib/contact";
+
+// Leaflet is only needed for the map at the bottom of this one page.
+const ServiceAreaMap = lazy(() =>
+  import("../components/ServiceAreaMap").then((m) => ({ default: m.ServiceAreaMap }))
+);
 
 /**
  * No contact form, deliberately. Quote requests leave from the customer's own
@@ -153,18 +158,21 @@ export default function ContactPage() {
 
       <section className="pb-20 bg-[#FCFCFA]" data-testid="contact-map-section">
         <div className="tlb-container">
-          <div className="border border-[#E2E4DD] overflow-hidden">
-            <iframe
-              title="Blandi Land service area — Toronto, Ontario"
-              src="https://www.google.com/maps?q=Toronto%2C+Ontario&z=10&output=embed"
-              width="100%"
-              height="420"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              style={{ border: 0 }}
-              data-testid="contact-map"
-            />
+          <div className="border border-[#E2E4DD] overflow-hidden bg-white">
+            <Suspense
+              fallback={
+                <div className="h-[420px] bg-[#F1F2ED] flex items-center justify-center font-body text-sm text-[#63685E]">
+                  Loading map…
+                </div>
+              }
+            >
+              <ServiceAreaMap />
+            </Suspense>
           </div>
+          <p className="mt-3 font-body text-xs text-[#63685E]">
+            Dashed line shows the approximate area we cover — Toronto and Mississauga. Outside it?
+            Ask anyway.
+          </p>
         </div>
       </section>
     </div>
