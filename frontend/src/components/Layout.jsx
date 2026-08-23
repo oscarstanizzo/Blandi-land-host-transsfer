@@ -40,7 +40,7 @@ export const Layout = ({ children }) => {
         <div className="tlb-container h-9 flex items-center justify-between gap-4 overflow-hidden">
           <div className="flex items-center gap-5 font-sub whitespace-nowrap">
             <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#B3C97F]" /> Toronto &amp; Mississauga
+              <MapPin className="w-3.5 h-3.5 text-[#B3C97F]" /> All over Toronto
             </span>
             <span className="hidden sm:flex items-center gap-1.5">
               <Phone className="w-3.5 h-3.5 text-[#B3C97F]" />
@@ -162,7 +162,7 @@ export const Layout = ({ children }) => {
               <Logo variant="footer" />
             </div>
             <p className="mt-5 font-body text-sm leading-relaxed text-white/90 max-w-xs">
-              Landscape design and maintenance across Toronto and Mississauga. Started in Etobicoke.
+              Started in Etobicoke. Landscape design and maintenance all over Toronto and beyond.
             </p>
             <div className="flex gap-3 mt-5">
               <a
@@ -209,7 +209,7 @@ export const Layout = ({ children }) => {
             <ul className="space-y-3 font-body text-sm text-white/90">
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 mt-0.5 text-[#B3C97F]" />
-                Toronto &amp; Mississauga, ON
+                Toronto, ON
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#B3C97F]" />
@@ -229,7 +229,7 @@ export const Layout = ({ children }) => {
         <div className="border-t border-white/15">
           <div className="tlb-container py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-body text-white/80">
             <span>© {new Date().getFullYear()} Blandi Land. All rights reserved.</span>
-            <span className="uppercase tracking-widest text-[#B3C97F]">Landscape Design &amp; Maintenance · Toronto &amp; Mississauga</span>
+            <span className="uppercase tracking-widest text-[#B3C97F]">Landscape Design &amp; Maintenance · All over Toronto</span>
           </div>
         </div>
       </footer>

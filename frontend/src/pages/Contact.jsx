@@ -143,7 +143,7 @@ export default function ContactPage() {
               <ul className="mt-6 space-y-5 font-body text-sm">
                 <li className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 mt-0.5 text-[#B3C97F]" />
-                  <div>Toronto &amp; Mississauga, ON</div>
+                  <div>Toronto, ON</div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="w-5 h-5 mt-0.5 text-[#B3C97F]" />
@@ -172,8 +172,8 @@ export default function ContactPage() {
             <div className="bg-white border border-[#E2E4DD] p-8" data-testid="service-area">
               <h2 className="font-heading font-bold text-xl text-[#242823]">Service area</h2>
               <p className="mt-3 font-body text-sm text-[#242823]/80 leading-relaxed">
-                All over Toronto and into Mississauga. We started in Etobicoke and still work there
-                most weeks, but the trucks go wherever the job is.
+                Started in Etobicoke and still there most weeks, but the trucks go all over Toronto
+                and beyond. Wherever the job is, we'll come and look at it.
               </p>
             </div>
           </aside>
@@ -185,7 +185,7 @@ export default function ContactPage() {
         <div className="tlb-container">
           <div className="border border-[#E2E4DD] overflow-hidden">
             <iframe
-              title="Blandi Land service area — Toronto and Mississauga, Ontario"
+              title="Blandi Land service area — Toronto, Ontario"
               src="https://www.google.com/maps?q=Toronto%2C+Ontario&z=10&output=embed"
               width="100%"
               height="420"

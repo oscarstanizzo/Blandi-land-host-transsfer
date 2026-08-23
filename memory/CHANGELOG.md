@@ -136,3 +136,23 @@
   rock strip, hostas under the tree) to the Gallery's "Fence & hedge" group.
   Story letterbox bands auto-trimmed on all four edges before resizing.
   Gallery is now 7 groups / 22 photos, zero broken images, lightbox verified.
+
+## 2026-06-23 — footprint wording settled
+
+Resolved the contradiction flagged above. Mississauga is no longer named
+anywhere; the site now says **"Started in Etobicoke. Working all over
+Toronto."** and stays deliberately vague past that, which covers work beyond the
+city line without claiming specific areas nobody has confirmed.
+
+- "Where we're headed" point 2 rewritten from the owner's "Etobicoke, for now…
+  not spreading ourselves across the GTA" to "Started in Etobicoke. Working all
+  over Toronto." — "The name got around one yard at a time, and now the trucks
+  go wherever the work is. Still close enough to turn up when we said we would."
+- About page title is now "Started in Etobicoke. Working all over Toronto."
+- Home hero badge: "Started in Etobicoke · All over Toronto"; stat strip
+  "clients served all over Toronto"; top bar "All over Toronto".
+- Contact service area: "Started in Etobicoke and still there most weeks, but
+  the trucks go all over Toronto and beyond."
+- Footer, page title, meta and OG descriptions all match.
+- Point 4 still says "one of the names people in Etobicoke give each other" —
+  left as the owner wrote it; it reads as the origin story, not a limit.

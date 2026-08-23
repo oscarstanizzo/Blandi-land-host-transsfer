@@ -119,7 +119,7 @@ export default function GalleryPage() {
       <PageHero
         eyebrow="Gallery"
         title="Real jobs. Real crew. Real photos."
-        subtitle="Recent work across Toronto and Mississauga. Nothing on this page is stock imagery."
+        subtitle="Recent work all over Toronto. Nothing on this page is stock imagery."
         image="/photos/river-rock-backyard-patio-1400.jpg"
         testid="gallery-hero"
       />

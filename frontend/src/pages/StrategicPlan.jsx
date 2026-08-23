@@ -21,9 +21,9 @@ const CHAPTERS = [
       "We would rather be the crew that can handle the whole yard than specialise in one corner of it. Cleanups, mulch, rock and interlock, planting, fence work, sod — all of it is growing together.",
   },
   {
-    lead: "Etobicoke, for now.",
+    lead: "Started in Etobicoke. Working all over Toronto.",
     body:
-      "We are not spreading ourselves across the GTA to chase work. Staying close to home is why we turn up when we said we would.",
+      "The name got around one yard at a time, and now the trucks go wherever the work is. Still close enough to turn up when we said we would.",
   },
   {
     lead: "From one-off transformations to season-long care.",

@@ -37,7 +37,7 @@ export default function HomePage() {
             <div className="inline-flex items-center gap-2 bg-[#476932] text-white px-4 py-2 mb-7">
               <MapPin className="w-4 h-4 text-[#B3C97F]" />
               <span className="font-sub font-semibold text-xs uppercase tracking-[0.3em]">
-                Toronto &amp; Mississauga
+                Started in Etobicoke · All over Toronto
               </span>
             </div>
 
@@ -54,7 +54,7 @@ export default function HomePage() {
               className="mt-7 font-body text-base md:text-lg text-white/90 max-w-xl leading-relaxed"
               data-testid="hero-subtitle"
             >
-              Cleanups, mulch, planting, sod, stone and staining — done properly across Toronto and Mississauga.
+              Cleanups, mulch, planting, sod, stone and staining — done properly all over Toronto.
               Real crew, real photos, real work.
             </p>
 
@@ -101,7 +101,7 @@ export default function HomePage() {
         <div className="tlb-container grid grid-cols-1 sm:grid-cols-3 gap-6 py-8 text-center sm:text-left">
           {[
             { v: "3 yrs", l: "Combined crew experience" },
-            { v: "100+", l: "Clients served across Toronto & Mississauga" },
+            { v: "100+", l: "Clients served all over Toronto" },
             { v: "12", l: "Services offered" },
           ].map((s) => (
             <div key={s.l}>
@@ -131,7 +131,7 @@ export default function HomePage() {
                 "One crew, one point of contact",
                 "Straight quotes. A number, what it includes, and what it doesn't. No surprises on the invoice.",
                 "Real photos of our actual jobs — no stock imagery",
-                "Across Toronto and Mississauga — started in Etobicoke",
+                "Started in Etobicoke — now working all over Toronto",
               ].map((t, i) => (
                 <Reveal key={t} delay={i * 0.07} y={16}>
                   <li className="flex items-start gap-3">
