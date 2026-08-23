@@ -1,57 +1,75 @@
-# Blandi Land — Product Requirements Document
+# Blandi Land — Product Requirements
 
-## Original Problem
-Build a professional, modern, visually appealing marketing website for **Blandi Land**, a lawn care and landscaping business in Etobicoke, Ontario, Canada. The site doubles as a Grade 12 Business Management culminating project demonstrating branding, leadership, strategic planning, and social responsibility concepts.
+## What this is
+A production marketing website for **Blandi Land**, a real landscaping and
+property-maintenance business operating in Etobicoke, Toronto. It began life as
+a Grade 12 school project for a fictional company ("The Lawn Barber", Hamilton)
+and has been converted into a real site for a real owner.
 
-## Branding
-- Name: Blandi Land
-- Tagline: "Where Every Lawn Gets a Fresh Cut"
-- Colors: #2E7D32 (dark green), #81C784 (light green), #000000, #FFFFFF
-- Fonts: Montserrat (H1/H2), Poppins (subheadings), Open Sans (body)
+**This is not a demo.** Nothing on the site may be invented: no services,
+statistics, team members, reviews, partnerships, certifications, prices,
+insurance claims or social links unless the owner supplied them. If a detail is
+missing it is left out, not filled in.
 
-## Tech Stack
-- Frontend: React 19 + React Router 7 + Tailwind CSS + shadcn/ui + lucide-react + sonner
-- Backend: FastAPI + MongoDB (motor) — single `/api/contact` POST/GET endpoint
-- Deployment: Supervisor-managed services
+## Stack
+- React 19 SPA (CRA), Tailwind, shadcn/ui, framer-motion, lenis
+- FastAPI + MongoDB (`contact_messages`)
+- Endpoints: `GET /api/health`, `POST /api/contact`, `GET /api/contact`
 
-## Pages Implemented (Dec 2025)
-1. **Home** — hero, stats, promo, services preview, community CTA, testimonials, final CTA
-2. **About Us** — story, mission, vision, 5 core values (Customer Satisfaction, Reliability, Professionalism, Sustainability, Teamwork)
-3. **Services** — 6 service cards (Lawn Mowing, Landscaping, Yard Clean-Up, Seasonal Maintenance, Commercial, Snow Removal "coming soon"), 4-step process
-4. **Leadership & Community** — Green Communities Program (1 tree per 10 customers), 4 pillars, impact stats
-5. **Careers** — 3 detailed job listings (Assistant Store Manager, Lawn Care Technician, Landscaping Crew Member) with responsibilities, qualifications, salary, benefits
-6. **Gallery** — 12 stock images with lightbox modal
-7. **Strategic Plan** — Mission, Vision, SWOT (4 quadrants), 5-year SMART goal, 3 objectives, 3 projects, 4 KPIs
-8. **Contact** — full quote form (Name, Email, Phone, Service, Message) saved to MongoDB, info card, service area, embedded Google Map of Etobicoke, ON
+## Brand rules
+- Palette: ink `#242823`, forest `#476932`, forest-deep `#1F2E16`,
+  leaf `#B3C97F`, paper `#FCFCFA`, stone `#F1F2ED`, line `#E2E4DD`
+- The logo wordmark is `#242823` and may ONLY sit on a light ground
+  (`#FCFCFA` / `#F1F2ED`). Never inverted, never recoloured.
+- Contact: `blandilandsscaping@gmail.com`, `(437) 922-8301`,
+  Instagram `@blandi_land` (the only social account).
+- Response-time promise everywhere: **two business days**.
 
-## Backend Endpoints
-- `GET /api/health` — health check
-- `POST /api/contact` — submit quote/contact request (name, email, phone, service, message)
-- `GET /api/contact` — list submissions (admin/internal)
+## Pages (7)
+`/` Home · `/about` · `/services` · `/gallery` · `/strategic-plan`
+("Where we're headed") · `/careers` · `/contact`
+`/community` and any unknown path redirect to `/`.
 
-## User Personas
-- Etobicoke homeowners seeking reliable weekly lawn care
-- Commercial property managers needing contracted maintenance
-- Job seekers looking for outdoor seasonal work
-- Grade 12 Business Management teacher / project evaluator
+## Performance contract
+Target: LCP < 2.5s at 1.5 Mbps / 150 ms RTT / 4× CPU / 390×844, page < 1 MB.
 
-## Core Requirements (Static)
-- Mobile-friendly responsive layout
-- Strong contrast, plenty of whitespace
-- Maximum 3 fonts
-- Professional navigation menu (8 pages)
-- All interactive elements have data-testid attributes
-- Contact form stored in MongoDB
+The hero photo is rendered from a static layer **outside `#root`**
+(`#hero-photo` in `public/index.html`). React renders an empty
+`.hero-photo-slot` in its place. This is deliberate:
+- the photo is discovered while the HTML is still parsing (~200 ms),
+- the element is never destroyed/re-created, so it is fetched exactly once
+  (the preview proxy sends `cache-control: no-store`, so any element churn
+  causes a refetch),
+- first paint does not wait on the JS bundle.
 
-## Backlog (P1/P2)
-- P1: Admin dashboard to view contact submissions
-- P1: Email notifications when a quote is submitted (SendGrid/Resend)
-- P2: Online booking + calendar integration
-- P2: Customer testimonials submission flow
-- P2: Snow removal service launch microsite
-- P2: Blog / seasonal lawn care tips
+Geometry contract: `--chrome-h`, `--hero-pad-t`, `--hero-img-h` are declared in
+both `public/index.html` (inline `<style>`) and `src/index.css` and must stay
+identical. Do **not** add `<link rel="preload">` for the hero and do **not**
+render an `<img>` in the React hero — either one double-fetches it.
 
-## Next Action Items
-- Optional: integrate email notifications via Resend/SendGrid for quote submissions
-- Optional: add admin login + dashboard to view contact submissions
-- Optional: add real photographs once provided by the business
+Measured (production build, throttled profile above, 2026-06):
+FCP 692–992 ms · **LCP 1952 ms** · CLS 0 · 466 KB initial weight ·
+hero request starts at 198 ms · hero 794w file 175.6 KB.
+
+## Backlog
+### P0
+- Nothing open.
+
+### P1
+- **Domain**: every canonical / `og:url` / `og:image` is `SITE_DOMAIN_HERE`.
+  Replace globally once the owner registers a domain.
+- **Real reviews**: `src/components/Reviews.jsx` is parked and unrendered.
+  Drop real Google reviews into `REVIEWS` and render it on Home. No
+  `schema.org` Review / AggregateRating markup until the ratings are real.
+- **Claims still needing the owner's word** (see CHANGELOG for what was cut):
+  - Contact page service-area neighbourhood list (14 named areas) — sourced?
+  - Services: "Lawn overseeding … From $350." — the only price on the site.
+  - Whether the crew is insured / uniformed / trained (cut from About; goes
+    back verbatim only if confirmed).
+  - "Family-rooted" (cut, cheap to restore).
+  - A real founding story for About, if he wants one.
+
+### P2
+- Crew photo (the "crew with a loaded bin" shot) for the Gallery.
+- Leadership page can return **only** with real named bios, with consent from
+  anyone pictured or named. Do not reconstruct it from the old content.

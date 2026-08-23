@@ -72,3 +72,28 @@ def test_create_contact_invalid_email(api):
 def test_create_contact_missing_required(api):
     r = api.post(f"{BASE_URL}/api/contact", json={"name": "X"}, timeout=15)
     assert 400 <= r.status_code < 500
+
+
+# GET /api/contact list shape + no Mongo _id leakage
+def test_list_contacts_shape(api):
+    r = api.get(f"{BASE_URL}/api/contact", timeout=20)
+    assert r.status_code == 200
+    data = r.json()
+    assert isinstance(data, list)
+    for d in data[:20]:
+        assert "_id" not in d
+        for k in ("id", "name", "email", "message", "created_at"):
+            assert k in d
+
+
+# Static media used by the Featured project section must be reachable
+@pytest.mark.parametrize("path,ctype", [
+    ("/photos/featured-project-walkthrough.mp4", "video/mp4"),
+    ("/photos/featured-project-walkthrough-poster.jpg", "image/jpeg"),
+    ("/photos/hero-front-yard-armour-stone-1000.jpg", "image/jpeg"),
+])
+def test_static_media_available(api, path, ctype):
+    r = api.get(f"{BASE_URL}{path}", timeout=30)
+    assert r.status_code == 200
+    assert ctype in r.headers.get("content-type", "")
+    assert len(r.content) > 1000

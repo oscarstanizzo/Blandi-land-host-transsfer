@@ -1,0 +1,97 @@
+# Changelog
+
+## 2026-06-23 — Invented content removed, real project photos added, LCP fixed
+
+### Pages
+- **Deleted** "Leadership & Community" (`Community.jsx`, route, desktop nav,
+  mobile menu, footer column). Nothing true had ever been supplied for it.
+  `/community` now redirects to `/`, as does any unknown path.
+- **Strategic Plan → "Where we're headed"** (`/strategic-plan` kept). SWOT grid,
+  SMART goal, KPIs, revenue/retention targets, objectives and "community
+  partnerships" all deleted. Replaced with the owner's four points verbatim.
+- **Careers** cut to one sentence + the email address. Removed 3 fabricated job
+  listings, all salary figures, benefits lists, training/advancement claims and
+  the invented "Why Work With Us" section. It does not claim the business is
+  hiring, nor that it isn't. *There was never an application form* — the page
+  only ever had a link to /contact and a mailto, so no applicant data was
+  being collected anywhere.
+- **About** rewritten: mission statement, vision statement, the five-value grid
+  ("uniformed, **insured**, and trained crews"), "family-rooted", "native plant
+  choices" and the Lawn-Barber founding story ("polished as a barber's
+  haircut") all cut. Now a plain intro paragraph plus the owner's three points.
+  Disposal reworded to "We clear it and haul it away, so you're not left with a
+  pile."
+- **Home**: placeholder reviews section removed from the page (component parked,
+  not deleted, in `components/Reviews.jsx`). Scrolling service marquee removed.
+  "Usually replied to within a day" → "two business days" so Home and the
+  contact form promise the same thing. "Fair, up-front pricing" replaced with
+  the owner's own wording. "Serving Etobicoke and West Toronto" → "Serving
+  Etobicoke" (he said Etobicoke, for now). "the crew you see in the photos on
+  this site" → "the same crew, start to finish" (there are no crew photos yet).
+- Every remaining stock Unsplash/Pexels hero image replaced with a real client
+  photo (About, Careers, Where we're headed).
+- Checked for fake review markup: **no** `aggregateRating`, `reviewCount`,
+  `ratingValue` or `@type: Review` anywhere. The site carries no JSON-LD at all.
+
+### New real assets
+- **Featured project** section on Home (`components/FeaturedProject.jsx`): the
+  owner's most notable job to date — a 3.7 s muted looping clip of the yard
+  before any work (MOV → MP4, 617 KB, lazy-loaded on intersection with a
+  poster) plus four photos labelled Before / During / After. Captions describe
+  only what is visible in each frame.
+- 9 further owner photos (HEIC → progressive JPEG, q72, 4 widths each) added to
+  the Gallery, including a genuine front-foundation-bed before/after pair.
+  Gallery is now 6 groups / 20 photos, all real.
+- Hero photo re-pulled from the owner's re-encode: 794w variant is now
+  **175.6 KB**, down from 238 KB. Pixel dimensions unchanged, so the srcset
+  descriptors (476/794/1111/1588w) are untouched.
+
+### Performance
+- Step 1 (preload from the static shell) worked as predicted: the hero request
+  moved from ~2.1 s to **193 ms**, single request, no "preloaded but not used"
+  warning. But LCP only fell to 2760 ms and FCP was identical to it — first
+  paint, not the image, was the constraint.
+- Step 2: the hero `<img>` was hoisted **out of `#root`** into an absolutely
+  positioned layer, with a text-only static shell inside `#root` for early
+  paint. The `<link rel=preload>` was then removed because it double-fetched
+  the photo (the preview proxy sends `cache-control: no-store`).
+- Result on the same profile (1.5 Mbps / 150 ms / 4× CPU / 390×844, production
+  build): **FCP 692–992 ms, LCP 1952 ms, CLS 0, 466 KB**, hero request starts
+  at 198 ms.
+
+### Craft
+- framer-motion scroll reveals, numbered manifesto chapters on About and Where
+  we're headed, clipped photo frames with a slow spotlight sweep, sheen on the
+  primary CTAs, grain over the dark grounds, CSS masked line-by-line hero
+  reveal that runs *before* hydration, lenis momentum scrolling (disabled under
+  `prefers-reduced-motion`).
+
+### Fixes from test round 2 (`/app/test_reports/iteration_2.json`)
+- `fetchpriority` → `fetchPriority` in `ResponsiveImage.jsx` (React was
+  dropping the attribute and logging an error on every page).
+- The hero photo layer is hidden while the mobile menu is open, so it can't
+  drift out from under `.hero-photo-slot`.
+- Gallery flat index built once instead of an O(n²) `findIndex` per thumbnail.
+
+## 2026-06-23 (later) — pricing, first real review, city-wide positioning
+
+- **Removed the only price on the site** ("Lawn overseeding … From $350"). Quotes
+  cover it. `grep '$'` on /services now returns nothing.
+- **First real review is live** on Home: Larissa, Google review, quoted verbatim —
+  "Noah was a wonderful and respectful worker. He did a fantastic job!!"
+  `components/Reviews.jsx` renders again and scales to more entries.
+  **Fabricated reviews were requested and declined** — misleading
+  representation under the Competition Act s.74.01 and a Google policy
+  violation that risks Business Profile suspension and a domain-wide search
+  demotion. Only verbatim, attributable reviews go in that array. Ever.
+- **Repositioned from Etobicoke-only to city-wide**: "all over Toronto, started
+  in Etobicoke" across the hero pill, hero copy, stat strip, top bar, footer,
+  About, Gallery, meta/OG tags and title. Contact's unverified 14-neighbourhood
+  list was replaced with "All over Toronto. We started in Etobicoke and still
+  work there most weeks, but the trucks go wherever the job is across the city."
+  The embedded map now opens on Toronto at zoom 11.
+- **Left untouched on purpose**: the owner's verbatim point on "Where we're
+  headed" that reads "Etobicoke, for now. We are not spreading ourselves across
+  the GTA to chase work." Toronto proper is not the GTA, so it does not strictly
+  contradict the new positioning, but it reads narrower than the rest of the
+  site and only the owner can reword it.

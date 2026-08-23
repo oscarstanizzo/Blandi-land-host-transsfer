@@ -1,36 +1,46 @@
 import React, { useState, useEffect } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
+import { motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X, Phone, Mail, MapPin, Instagram } from "lucide-react";
 import Logo from "./Logo";
+import { useSmoothScroll } from "../hooks/useSmoothScroll";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home", testid: "nav-home" },
   { to: "/about", label: "About Us", testid: "nav-about" },
   { to: "/services", label: "Services", testid: "nav-services" },
-  { to: "/community", label: "Leadership & Community", testid: "nav-community" },
-  { to: "/careers", label: "Careers", testid: "nav-careers" },
   { to: "/gallery", label: "Gallery", testid: "nav-gallery" },
-  { to: "/strategic-plan", label: "Strategic Plan", testid: "nav-strategic" },
+  { to: "/strategic-plan", label: "Where we're headed", testid: "nav-strategic" },
+  { to: "/careers", label: "Careers", testid: "nav-careers" },
   { to: "/contact", label: "Contact", testid: "nav-contact" },
 ];
 
 export const Layout = ({ children }) => {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
+  useSmoothScroll();
+
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 180, damping: 30, mass: 0.3 });
 
   useEffect(() => {
     setMobileOpen(false);
-    window.scrollTo(0, 0);
+    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+    else window.scrollTo(0, 0);
   }, [location.pathname]);
 
+  useEffect(() => {
+    document.documentElement.classList.toggle("menu-open", mobileOpen);
+  }, [mobileOpen]);
+
   return (
-    <div className="min-h-screen flex flex-col bg-[#FCFCFA]" data-testid="layout-root">
+    <div className="min-h-screen flex flex-col" data-testid="layout-root">
       {/* Top bar (dark ground) */}
       <div className="bg-[#1F2E16] text-white text-xs on-dark" data-testid="top-bar">
-        <div className="tlb-container py-2 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-5 font-sub">
+        <div className="tlb-container h-9 flex items-center justify-between gap-4 overflow-hidden">
+          <div className="flex items-center gap-5 font-sub whitespace-nowrap">
             <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#B3C97F]" /> Etobicoke, Toronto
+              <MapPin className="w-3.5 h-3.5 text-[#B3C97F]" /> All over Toronto
             </span>
             <span className="hidden sm:flex items-center gap-1.5">
               <Phone className="w-3.5 h-3.5 text-[#B3C97F]" />
@@ -46,7 +56,7 @@ export const Layout = ({ children }) => {
             target="_blank"
             rel="me noopener"
             aria-label="Blandi Land on Instagram (@blandi_land)"
-            className="hidden sm:flex items-center gap-1.5 font-sub uppercase tracking-widest text-[10px] text-[#B3C97F] hover:text-white"
+            className="hidden sm:flex items-center gap-1.5 font-sub uppercase tracking-widest text-[10px] text-[#B3C97F] hover:text-white whitespace-nowrap"
             data-testid="top-instagram"
           >
             <Instagram className="w-3.5 h-3.5" /> @blandi_land
@@ -56,9 +66,14 @@ export const Layout = ({ children }) => {
 
       {/* Header (light ground for logo) */}
       <header
-        className="sticky top-0 z-50 bg-[#FCFCFA]/95 backdrop-blur-xl border-b border-[#E2E4DD]"
+        className="sticky top-0 z-50 bg-[#FCFCFA]/85 backdrop-blur-xl border-b border-[#E2E4DD]"
         data-testid="site-header"
       >
+        <motion.div
+          className="absolute bottom-0 left-0 h-[2px] w-full origin-left bg-[#476932]"
+          style={{ scaleX: progress }}
+          aria-hidden="true"
+        />
         <div className="tlb-container flex items-center justify-between h-20">
           <Link to="/" data-testid="header-logo-link" aria-label="Blandi Land — home">
             <Logo variant="header" className="h-14 w-auto" />
@@ -147,7 +162,7 @@ export const Layout = ({ children }) => {
               <Logo variant="footer" />
             </div>
             <p className="mt-5 font-body text-sm leading-relaxed text-white/90 max-w-xs">
-              Landscape design and maintenance across Etobicoke, Toronto.
+              Landscape design and maintenance all over Toronto. Started in Etobicoke.
             </p>
             <div className="flex gap-3 mt-5">
               <a
@@ -166,7 +181,7 @@ export const Layout = ({ children }) => {
           <div>
             <h4 className="font-heading font-bold uppercase text-sm tracking-widest mb-4">Explore</h4>
             <ul className="space-y-2 font-body text-sm text-white/90">
-              {NAV_ITEMS.slice(0, 4).map((i) => (
+              {NAV_ITEMS.slice(0, 3).map((i) => (
                 <li key={i.to}>
                   <Link to={i.to} className="hover:text-[#B3C97F] transition-colors" data-testid={`footer-${i.testid}`}>
                     {i.label}
@@ -179,7 +194,7 @@ export const Layout = ({ children }) => {
           <div>
             <h4 className="font-heading font-bold uppercase text-sm tracking-widest mb-4">Company</h4>
             <ul className="space-y-2 font-body text-sm text-white/90">
-              {NAV_ITEMS.slice(4).map((i) => (
+              {NAV_ITEMS.slice(3).map((i) => (
                 <li key={i.to}>
                   <Link to={i.to} className="hover:text-[#B3C97F] transition-colors" data-testid={`footer-${i.testid}`}>
                     {i.label}
@@ -194,7 +209,7 @@ export const Layout = ({ children }) => {
             <ul className="space-y-3 font-body text-sm text-white/90">
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 mt-0.5 text-[#B3C97F]" />
-                Etobicoke, Toronto, ON
+                Toronto, ON
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-[#B3C97F]" />
@@ -214,7 +229,7 @@ export const Layout = ({ children }) => {
         <div className="border-t border-white/15">
           <div className="tlb-container py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-body text-white/80">
             <span>© {new Date().getFullYear()} Blandi Land. All rights reserved.</span>
-            <span className="uppercase tracking-widest text-[#B3C97F]">Landscape Design &amp; Maintenance · Etobicoke</span>
+            <span className="uppercase tracking-widest text-[#B3C97F]">Landscape Design &amp; Maintenance · Toronto</span>
           </div>
         </div>
       </footer>

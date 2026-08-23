@@ -1,118 +1,117 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Heart, ShieldCheck, Briefcase, Leaf, Users, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageHero } from "../components/PageHero";
-import { SectionHeader } from "../components/SectionHeader";
+import { ResponsiveImage } from "../components/ResponsiveImage";
+import { Reveal } from "../components/Reveal";
 
-const VALUES = [
-  { icon: Heart, title: "Customer Satisfaction", desc: "Every interaction is centred on the homeowner. We listen first, then deliver." },
-  { icon: ShieldCheck, title: "Reliability", desc: "Show up on time. Do what we said. No excuses, no missed visits." },
-  { icon: Briefcase, title: "Professionalism", desc: "Uniformed, insured, and trained crews. Sharp tools and sharper standards." },
-  { icon: Leaf, title: "Sustainability", desc: "Native plant choices where they suit the site, and disposal we handle properly. No greenwashing." },
-  { icon: Users, title: "Teamwork", desc: "We grow together. Our crew supports one another and shares every win." },
+/**
+ * Cut from this page, and not to be reinstated without the owner's word:
+ *  - the founding story ("polished as a barber's haircut") — Lawn Barber copy
+ *  - the mission and vision statements — school-assignment boilerplate
+ *  - the five-value grid, including "uniformed, insured, and trained crews"
+ *    (insurance is the highest-liability sentence on the site)
+ *  - "family-rooted"
+ *  - "native plant choices" — nothing supplied mentions native planting
+ * "Handled properly" disposal was reworded to what the owner actually says:
+ * he clears it and hauls it away.
+ */
+const POINTS = [
+  {
+    lead: "We clean up after ourselves.",
+    body: "The job isn't done until the driveway's swept and the debris is gone.",
+  },
+  {
+    lead: "One crew, start to finish.",
+    body: "No subcontractors you've never met showing up in your backyard.",
+  },
+  {
+    lead: "Straight quotes.",
+    body: "A number, what it includes, and what it doesn't. No surprises on the invoice.",
+  },
 ];
 
 export default function AboutPage() {
   return (
     <div data-testid="about-page">
       <PageHero
-        eyebrow="About Us"
-        title="Etobicoke's Local Lawn Specialists."
-        subtitle="A family-rooted lawn care and landscaping company serving residential and commercial clients across the Etobicoke region."
-        image="https://images.unsplash.com/photo-1734079692160-fcbe4be6ab96?crop=entropy&cs=srgb&fm=jpg&q=85&w=1920"
+        eyebrow="About"
+        title="Landscaping and property maintenance, all over Toronto."
+        image="/photos/mulch-backyard-japanese-maple-1400.jpg"
         testid="about-hero"
       />
 
-      {/* Story */}
-      <section className="tlb-section bg-white" data-testid="about-story">
-        <div className="tlb-container grid lg:grid-cols-5 gap-12 items-start">
-          <div className="lg:col-span-2">
-            <SectionHeader
-              eyebrow="Our Story"
-              title="Born in Etobicoke. Rooted in service."
-            />
+      <section className="tlb-section bg-[#FCFCFA]" data-testid="about-intro">
+        <div className="tlb-container grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <p className="font-heading font-bold text-2xl md:text-4xl leading-[1.15] tracking-tight text-[#242823]">
+                Blandi Land does landscaping and property maintenance all over Toronto.
+              </p>
+            </Reveal>
+            <Reveal delay={0.1}>
+              <p className="mt-8 font-body text-base md:text-lg text-[#242823]/80 leading-relaxed max-w-2xl">
+                Cleanups, mulch, rock and interlock, planting, fence work and sod — one-time
+                transformations or every-week upkeep. Most jobs are a mix. Tell us what's
+                bothering you about the yard and we'll tell you what it takes.
+              </p>
+            </Reveal>
           </div>
-          <div className="lg:col-span-3 space-y-5 font-body text-base md:text-lg text-black/80 leading-relaxed">
-            <p>
-              Blandi Land was founded on a simple idea: lawn care should feel as polished as a
-              barber's haircut — precise, consistent and personal. From day one, we've worked
-              alongside homeowners, property managers and small businesses across Etobicoke to
-              deliver outdoor spaces they can be proud of.
-            </p>
-            <p>
-              We're more than a mowing crew. We are landscape designers, sustainability champions
-              and community partners — and we treat every yard like our own.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Mission & Vision */}
-      <section className="tlb-section bg-[#F1F2ED]" data-testid="mission-vision">
-        <div className="tlb-container grid md:grid-cols-2 gap-6">
-          <div className="bg-white border-l-8 border-[#476932] p-10" data-testid="mission-card">
-            <div className="tlb-eyebrow mb-3">Mission Statement</div>
-            <h3 className="font-heading font-bold text-2xl md:text-3xl text-black leading-tight">
-              Helping Etobicoke maintain beautiful, healthy, well-kept outdoor spaces.
-            </h3>
-            <p className="mt-5 font-body text-black/75 leading-relaxed">
-              Blandi Land offers lawn maintenance and landscaping services to both residential
-              and business clients in the Etobicoke region. Our mission is to help customers
-              maintain beautiful, healthy, and well-kept outdoor spaces through reliable service,
-              skilled employees, and environmentally responsible practices.
-            </p>
-          </div>
-          <div className="bg-[#476932] text-white p-10" data-testid="vision-card">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[#B3C97F] font-sub font-semibold mb-3">
-              Vision Statement
-            </div>
-            <h3 className="font-heading font-bold text-2xl md:text-3xl leading-tight">
-              The most respected lawn care brand in Etobicoke.
-            </h3>
-            <p className="mt-5 font-body text-white/90 leading-relaxed">
-              Blandi Land strives to establish itself as the most respected and recognizable
-              lawn care and landscaping company in the Etobicoke area by providing excellent
-              services, broadening its client base, and adopting sustainable landscaping practices
-              that benefit both customers and the environment.
-            </p>
+          <div className="lg:col-span-5">
+            <Reveal delay={0.15} className="tlb-frame">
+              <ResponsiveImage
+                name="new-planting-timber-edge"
+                alt="New planting bed between an interlock walkway and a timber edge, freshly mulched"
+                sizes="(max-width: 1024px) 100vw, 460px"
+                className="w-full h-auto"
+                testid="about-image"
+              />
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* Values */}
-      <section className="tlb-section bg-white" data-testid="values-section">
+      <section className="tlb-section bg-[#1F2E16] text-white on-dark" data-testid="about-points">
         <div className="tlb-container">
-          <SectionHeader
-            eyebrow="Core Values"
-            title="Five values, sharpened every day."
-            subtitle="They shape how we hire, how we work and how we treat every property in our care."
-            align="center"
-          />
-          <div className="grid md:grid-cols-2 lg:grid-cols-5 gap-6 mt-14">
-            {VALUES.map((v, i) => {
-              const Icon = v.icon;
-              return (
-                <div key={i} className="tlb-card text-center" data-testid={`value-${i}`}>
-                  <div className="w-14 h-14 bg-[#476932] text-white inline-flex items-center justify-center mx-auto mb-5">
-                    <Icon className="w-7 h-7" />
+          <ol className="max-w-4xl space-y-14 md:space-y-20">
+            {POINTS.map((p, i) => (
+              <li key={p.lead} data-testid={`about-point-${i}`}>
+                <Reveal>
+                  <div className="grid md:grid-cols-[6rem_1fr] gap-5 md:gap-10">
+                    <div
+                      className="font-heading font-extrabold text-5xl md:text-6xl leading-none text-transparent select-none"
+                      style={{ WebkitTextStroke: "1.5px #B3C97F" }}
+                      aria-hidden="true"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </div>
+                    <div>
+                      <h2 className="font-heading font-bold text-2xl md:text-4xl leading-[1.1] tracking-tight">
+                        {p.lead}
+                      </h2>
+                      <p className="mt-4 font-body text-base md:text-lg text-white/85 leading-relaxed max-w-2xl">
+                        {p.body}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="font-sub font-semibold text-lg text-black">{v.title}</h3>
-                  <p className="mt-3 font-body text-sm text-black/70 leading-relaxed">{v.desc}</p>
-                </div>
-              );
-            })}
-          </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-[#000] text-white" data-testid="about-cta">
+      <section className="bg-[#242823] text-white on-dark" data-testid="about-cta">
         <div className="tlb-container py-16 flex flex-col md:flex-row items-center justify-between gap-6">
-          <h3 className="font-heading font-bold text-2xl md:text-4xl">
-            Want to work with a team that cares?
-          </h3>
-          <Link to="/contact" className="tlb-btn-primary" data-testid="about-cta-btn">
-            Get in Touch <ArrowRight className="w-4 h-4" />
+          <h2 className="font-heading font-bold text-2xl md:text-4xl tracking-tight">
+            Tell us what the yard needs.
+          </h2>
+          <Link
+            to="/contact"
+            className="tlb-btn-primary bg-[#B3C97F] text-[#1F2E16] hover:bg-white"
+            data-testid="about-cta-btn"
+          >
+            Get in touch <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </section>

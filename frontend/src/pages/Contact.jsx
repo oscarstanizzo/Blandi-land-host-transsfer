@@ -54,7 +54,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Contact"
         title="Request a free quote."
-        subtitle="The fastest way to reach us is a phone call. The form below works too — we reply within a day."
+        subtitle="The fastest way to reach us is a phone call. The form below works too — we'll get back to you within two business days."
         image="/photos/cedar-hedge-stained-fence-1400.jpg"
         testid="contact-hero"
       />
@@ -72,7 +72,7 @@ export default function ContactPage() {
                   <div>
                     <h3 className="font-heading font-bold text-xl text-[#242823]">Quote request received.</h3>
                     <p className="font-body text-[#242823]/80 mt-1">
-                      Someone from Blandi Land will reply within a day. In the meantime you can also reach us at{" "}
+                      Someone from Blandi Land will get back to you within two business days. In the meantime you can also reach us at{" "}
                       <a className="underline" href="tel:+14379228301">(437) 922-8301</a> or{" "}
                       <a className="underline break-all" href="mailto:blandilandsscaping@gmail.com">blandilandsscaping@gmail.com</a>.
                     </p>
@@ -143,7 +143,7 @@ export default function ContactPage() {
               <ul className="mt-6 space-y-5 font-body text-sm">
                 <li className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 mt-0.5 text-[#B3C97F]" />
-                  <div>Etobicoke, Toronto, ON</div>
+                  <div>Toronto, ON</div>
                 </li>
                 <li className="flex items-start gap-3">
                   <Phone className="w-5 h-5 mt-0.5 text-[#B3C97F]" />
@@ -161,9 +161,9 @@ export default function ContactPage() {
                   <Clock className="w-5 h-5 mt-0.5 text-[#B3C97F]" />
                   <div>
                     <div className="font-sub font-semibold uppercase tracking-widest text-xs text-[#B3C97F] mb-1">
-                      Response time <span className="placeholder-chip">verify</span>
+                      Response time
                     </div>
-                    We aim to reply the same or next business day.
+                    We'll get back to you within two business days.
                   </div>
                 </li>
               </ul>
@@ -172,9 +172,8 @@ export default function ContactPage() {
             <div className="bg-white border border-[#E2E4DD] p-8" data-testid="service-area">
               <h2 className="font-heading font-bold text-xl text-[#242823]">Service area</h2>
               <p className="mt-3 font-body text-sm text-[#242823]/80 leading-relaxed">
-                All over Etobicoke — The Kingsway, Sunnylea, Mimico, New Toronto, Long Branch, Alderwood,
-                Humber Bay Shores, Markland Wood, Eatonville, Princess Gardens, Islington, Richview,
-                Thistletown and Rexdale.
+                All over Toronto. We started in Etobicoke and still work there most weeks, but the
+                trucks go wherever the job is across the city.
               </p>
             </div>
           </aside>
@@ -186,8 +185,8 @@ export default function ContactPage() {
         <div className="tlb-container">
           <div className="border border-[#E2E4DD] overflow-hidden">
             <iframe
-              title="Blandi Land service area — Etobicoke, Toronto"
-              src="https://www.google.com/maps?q=Etobicoke%2C+Toronto%2C+Ontario&output=embed"
+              title="Blandi Land service area — Toronto, Ontario"
+              src="https://www.google.com/maps?q=Toronto%2C+Ontario&z=11&output=embed"
               width="100%"
               height="420"
               loading="lazy"

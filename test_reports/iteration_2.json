@@ -1,0 +1,45 @@
+{
+  "summary": "Full re-verification of the Blandi Land content/structure round. Backend: 8/8 pytest pass (health, contact create+persist, invalid email 422, missing fields 422, GET /api/contact shape with no _id leak, featured MP4 + poster + hero photo reachable over the public URL). Frontend (Playwright, desktop 1920 + mobile 390): all 7 nav routes load, /community and /does-not-exist both redirect to Home and render home content, desktop nav = 7 links, mobile hamburger = 7 links, footer columns contain no Leadership/Community link. Hero photo confirmed as an <img> inside #hero-photo OUTSIDE #root, loaded (naturalWidth>0), aligned with the empty .hero-photo-slot within 1px on both desktop and mobile, hidden (display:none) on /gallery and restored on return to Home. Home has no marquee, no reviews/testimonial placeholder, and the words 'placeholder'/'Real customer review'/'within a day' appear nowhere. Featured project section heading, muted+looping playing video with poster, and all 4 labelled photos verified. Before/after slider responds to arrow keys (52 -> 72). Careers = one sentence + mailto, ZERO form/input/select/textarea elements, no $ / benefits / salary. Where we're headed = exactly chapter-0..3, no SWOT/KPI/SMART/%/revenue. About = intro + about-point-0..2, none of the forbidden words. Gallery = 6 groups, 20 thumbnails, zero broken images, lightbox opens, ArrowRight advances (image 1 of 20 -> 2 of 20), Escape closes and focus returns to the opener thumbnail. Contact form end-to-end submitted and persisted (service value 'Mulch' round-tripped through GET /api/contact); success panel says 'two business days'.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "server.py", "issue": "Still uses deprecated @app.on_event('shutdown'); prefer FastAPI lifespan. Non-blocking (carried over from iteration_1)."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ResponsiveImage.jsx (line 86)", "issue": "JSX uses lowercase `fetchpriority` instead of `fetchPriority`, so React logs a console.error 'Invalid DOM property `fetchpriority`. Did you mean `fetchPriority`?' on every page that renders a PageHero/priority image (About, Services, Careers, Strategic Plan, Gallery, Contact). One-word fix; the attribute is currently also being dropped by React so the priority hint has no effect.", "selector": "/app/frontend/src/components/ResponsiveImage.jsx:86", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Home - mobile (390px) with hamburger menu open", "issues": ["#hero-photo is absolutely positioned at a fixed document offset (top: calc(--chrome-h + --hero-pad-t)). Opening the mobile menu grows the header, so the React hero (and its .hero-photo-slot) shifts down while the photo layer does not — the photo ends up behind the open menu panel and a large empty dark band appears where the photo should be. Cosmetic only; closing the menu restores alignment. Consider hiding #hero-photo while mobileOpen is true, or offsetting the layer by the open panel height."]},
+      {"screen": "Gallery", "issues": ["20 thumbnails render across 6 groups, not the 16 stated in the test request (4+2+6+4+3+1). No broken images; flagging only as a spec/count mismatch to confirm the intended total."]}
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_contact_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Rename `fetchpriority` -> `fetchPriority` in /app/frontend/src/components/ResponsiveImage.jsx line 86 to clear the React console error and actually apply the fetch-priority hint (the raw attribute in public/index.html is correct as-is and must stay lowercase).",
+    "Optional: hide/offset #hero-photo while the mobile menu is open so the photo stays glued to .hero-photo-slot.",
+    "Confirm the intended Gallery photo count (currently 20, request said 16)."
+  ],
+  "critical_code_review_comments": [
+    "Gallery.jsx computes flatIdx with FLAT.findIndex(f => f.name === img.name) inside render for every thumbnail — O(n^2) and silently breaks if two groups ever reuse the same photo name. Prefer building the flat index once with a running counter.",
+    "FeaturedProject video sets both `controls` and autoplay-on-intersection; that is fine, but the clip has no captions/track and preload='metadata' — acceptable for a marketing clip.",
+    "public/index.html hero geometry vars (--chrome-h/--hero-pad-t/--hero-img-h) are duplicated in src/index.css. Any edit must be applied in both places; consider a single imported CSS file to remove the DRY hazard.",
+    "index.html hardcodes canonical/og:url as https://SITE_DOMAIN_HERE/ — placeholder must be replaced before production deploy (SEO)."
+  ],
+  "updated_files": [
+    "/app/backend/tests/test_contact_api.py (added list-shape/_id-leak test + static media availability tests)",
+    "/app/test_reports/pytest/pytest_results.xml (regenerated)"
+  ],
+  "success_rate": {"backend": "100%", "frontend": "97%"},
+  "seed_data_creation": "A few TEST_-prefixed contact submissions created in MongoDB via pytest and the UI form run (small footprint, left in place).",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_self_test": true,
+  "test_credentials": "N/A - no auth in this app",
+  "context_for_next_testing_agent": "Public URL: https://lawn-barber-hamilton.preview.emergentagent.com. Backend pytest: /app/backend/tests/test_contact_api.py (8 tests, all green). The Contact service picker is a NATIVE <select> (data-testid=contact-service) — use page.select_option(label=...), NOT Radix role=option (that was changed since iteration_1). Hero photo is intentionally outside #root inside #hero-photo; never assert on an <img> inside the React hero. Gallery currently has 6 groups / 20 thumbnails. Only outstanding defect: lowercase fetchpriority in ResponsiveImage.jsx causing a React console error.",
+  "rca_of_the_issue": "React DOM whitelists camelCase `fetchPriority`; the lowercase JSX attribute in ResponsiveImage.jsx is rejected, producing a console.error per render and dropping the attribute from the emitted <img>. Reproduce: open /about or /gallery with the console open."
+}

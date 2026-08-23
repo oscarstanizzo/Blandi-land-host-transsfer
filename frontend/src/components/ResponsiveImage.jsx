@@ -12,6 +12,19 @@ const REAL_WIDTHS = {
   "mulch-ring-mature-pine-after":    { 600: 600, 1000: 1000, 1400: 1400, 2000: 2000 },
   "new-planting-timber-edge":        { 600: 600, 1000: 1000, 1400: 1400, 2000: 2000 },
   "cedar-hedge-stained-fence":       { 600: 600, 1000: 1000, 1400: 1400, 2000: 2000 },
+  "featured-tree-bed-during":        { 600: 448, 1000: 746, 1400: 1044, 2000: 1125 },
+  "featured-deck-before":            { 600: 448, 1000: 746, 1400: 1044, 2000: 1125 },
+  "featured-deck-after":             { 600: 600, 1000: 1000, 1400: 1125, 2000: 1125 },
+  "featured-cedar-hedge-after":      { 600: 450, 1000: 750, 1400: 1050, 2000: 1170 },
+  "river-rock-shed-tree":            { 600: 571, 1000: 951, 1400: 1332, 2000: 1902 },
+  "mulch-bed-spruce-timber-wall":    { 600: 450, 1000: 750, 1400: 1050, 2000: 1500 },
+  "mulch-bed-picket-fence":          { 600: 450, 1000: 750, 1400: 1050, 2000: 1500 },
+  "foundation-bed-before":           { 600: 450, 1000: 750, 1400: 1050, 2000: 1500 },
+  "foundation-bed-after":            { 600: 450, 1000: 750, 1400: 1050, 2000: 1500 },
+  "foundation-bed-hydrangeas":       { 600: 600, 1000: 1000, 1400: 1400, 2000: 2000 },
+  "cedars-rock-strip-fence-line":    { 600: 600, 1000: 1000, 1400: 1400, 2000: 2000 },
+  "front-bed-hydrangeas-street":     { 600: 600, 1000: 1000, 1400: 1400, 2000: 2000 },
+  "front-beds-hostas-river-rock":    { 600: 600, 1000: 1000, 1400: 1400, 2000: 2000 },
 };
 
 const REAL_HEIGHTS = {
@@ -24,6 +37,19 @@ const REAL_HEIGHTS = {
   "mulch-ring-mature-pine-after":    1796,
   "new-planting-timber-edge":        1861,
   "cedar-hedge-stained-fence":       1490,
+  "featured-tree-bed-during":        1508,
+  "featured-deck-before":            1508,
+  "featured-deck-after":             854,
+  "featured-cedar-hedge-after":      1560,
+  "river-rock-shed-tree":            2000,
+  "mulch-bed-spruce-timber-wall":    2000,
+  "mulch-bed-picket-fence":          2000,
+  "foundation-bed-before":           2000,
+  "foundation-bed-after":            2000,
+  "foundation-bed-hydrangeas":       1479,
+  "cedars-rock-strip-fence-line":    765,
+  "front-bed-hydrangeas-street":     1641,
+  "front-beds-hostas-river-rock":    1096,
 };
 
 /**
@@ -57,7 +83,7 @@ export function ResponsiveImage({
       height={REAL_HEIGHTS[name]}
       alt={alt}
       loading={priority ? "eager" : "lazy"}
-      fetchpriority={priority ? "high" : "auto"}
+      fetchPriority={priority ? "high" : "auto"}
       decoding={priority ? "sync" : "async"}
       className={className}
       onLoad={onLoad}

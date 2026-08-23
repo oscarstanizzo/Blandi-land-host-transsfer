@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
 import { PageHero } from "../components/PageHero";
 import { ResponsiveImage } from "../components/ResponsiveImage";
+import { Reveal } from "../components/Reveal";
 
 // Client's own words. Do not rewrite.
 const SERVICES = [
@@ -15,7 +16,7 @@ const SERVICES = [
   { title: "Fence staining & repair", desc: "Stripping, staining, re-staining, board replacement. A stained fence changes a yard more than most people expect." },
   { title: "Pressure washing", desc: "Siding, walkways, patios, decks. Removes the grey film you stopped noticing years ago." },
   { title: "Sod", desc: "Old turf stripped, soil graded and topped up, fresh rolls laid tight so the seams close. A finished lawn the same day, as long as you water it." },
-  { title: "Lawn overseeding", desc: "Thicker grass, thinner patches filled in, stronger roots. Fall is the right window. From $350." },
+  { title: "Lawn overseeding", desc: "Thicker grass, thinner patches filled in, stronger roots. Fall is the right window." },
   { title: "Hedge & cedar trimming", desc: "Shaped, evened out, cleaned up underneath. Overgrown cedars are the fastest-aging thing on a property." },
   { title: "Pest spray", desc: "Treatment for the bugs eating your plantings, applied so it doesn't take the garden with it." },
 ];
@@ -35,17 +36,18 @@ export default function ServicesPage() {
         <div className="tlb-container">
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {SERVICES.map((s, i) => (
-              <article
-                key={s.title}
-                className="bg-white border border-[#E2E4DD] p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-[#476932]"
-                data-testid={`service-detail-${i}`}
-              >
-                <div className="font-heading font-extrabold text-2xl text-[#B3C97F] leading-none">
-                  {String(i + 1).padStart(2, "0")}
-                </div>
-                <h3 className="mt-3 font-sub font-semibold text-xl text-[#242823]">{s.title}</h3>
-                <p className="mt-3 font-body text-sm text-[#242823]/80 leading-relaxed">{s.desc}</p>
-              </article>
+              <Reveal key={s.title} delay={(i % 3) * 0.08} y={22}>
+                <article
+                  className="h-full bg-white border border-[#E2E4DD] p-8 transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_24px_60px_-24px_rgba(31,46,22,0.45)] hover:border-[#476932]"
+                  data-testid={`service-detail-${i}`}
+                >
+                  <div className="font-heading font-extrabold text-2xl text-[#B3C97F] leading-none">
+                    {String(i + 1).padStart(2, "0")}
+                  </div>
+                  <h3 className="mt-3 font-sub font-semibold text-xl text-[#242823]">{s.title}</h3>
+                  <p className="mt-3 font-body text-sm text-[#242823]/80 leading-relaxed">{s.desc}</p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -54,24 +56,30 @@ export default function ServicesPage() {
       {/* Gallery preview strip */}
       <section className="tlb-section bg-[#F1F2ED]" data-testid="services-gallery-strip">
         <div className="tlb-container grid md:grid-cols-3 gap-4">
-          <ResponsiveImage
-            name="new-planting-timber-edge"
-            alt="New planting bed between an interlock walkway and a timber edge, freshly mulched"
-            sizes="(max-width: 700px) 100vw, 33vw"
-            className="w-full h-auto"
-          />
-          <ResponsiveImage
-            name="cedar-hedge-stained-fence"
-            alt="Emerald cedars planted as a privacy hedge along a new cedar fence, grey composite deck"
-            sizes="(max-width: 700px) 100vw, 33vw"
-            className="w-full h-auto"
-          />
-          <ResponsiveImage
-            name="mulch-ring-mature-pine-after"
-            alt="Finished mulch ring around a mature pine, edged clean against the lawn"
-            sizes="(max-width: 700px) 100vw, 33vw"
-            className="w-full h-auto"
-          />
+          <Reveal className="tlb-frame">
+            <ResponsiveImage
+              name="new-planting-timber-edge"
+              alt="New planting bed between an interlock walkway and a timber edge, freshly mulched"
+              sizes="(max-width: 700px) 100vw, 33vw"
+              className="w-full h-auto"
+            />
+          </Reveal>
+          <Reveal delay={0.1} className="tlb-frame">
+            <ResponsiveImage
+              name="cedar-hedge-stained-fence"
+              alt="Emerald cedars planted as a privacy hedge along a new cedar fence, grey composite deck"
+              sizes="(max-width: 700px) 100vw, 33vw"
+              className="w-full h-auto"
+            />
+          </Reveal>
+          <Reveal delay={0.2} className="tlb-frame">
+            <ResponsiveImage
+              name="mulch-ring-mature-pine-after"
+              alt="Finished mulch ring around a mature pine, edged clean against the lawn"
+              sizes="(max-width: 700px) 100vw, 33vw"
+              className="w-full h-auto"
+            />
+          </Reveal>
         </div>
       </section>
 

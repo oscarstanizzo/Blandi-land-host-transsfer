@@ -1,31 +1,57 @@
-import React from "react";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+import { LineReveal } from "./Reveal";
 
 export const PageHero = ({ eyebrow, title, subtitle, image, testid }) => {
+  const ref = useRef(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const bgY = useTransform(scrollYProgress, [0, 1], ["0%", "18%"]);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1.06, 1.16]);
+
   return (
     <section
-      className="relative bg-[#000] text-white overflow-hidden"
+      ref={ref}
+      className="relative bg-[#1F2E16] text-white on-dark overflow-hidden tlb-grain"
       data-testid={testid || "page-hero"}
     >
-      <div
-        className="absolute inset-0 bg-cover bg-center"
-        style={{ backgroundImage: `url(${image})` }}
+      <motion.div
+        className="absolute inset-0 bg-cover bg-center will-change-transform"
+        style={
+          reduce
+            ? { backgroundImage: `url(${image})` }
+            : { backgroundImage: `url(${image})`, y: bgY, scale: bgScale }
+        }
         aria-hidden="true"
       />
-      <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
-      <div className="relative tlb-container py-24 md:py-36">
+      <div
+        className="absolute inset-0 bg-gradient-to-br from-[#1F2E16]/92 via-[#1F2E16]/72 to-[#242823]/88"
+        aria-hidden="true"
+      />
+      <div className="relative tlb-container py-24 md:py-36 z-[2]">
         {eyebrow && (
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[#B3C97F] font-sub font-semibold mb-5">
+          <motion.div
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[#B3C97F] font-sub font-semibold mb-6"
+            initial={reduce ? { opacity: 1 } : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          >
             <span className="inline-block w-8 h-px bg-[#B3C97F]" />
             {eyebrow}
-          </div>
+          </motion.div>
         )}
-        <h1 className="font-heading font-extrabold text-4xl md:text-6xl tracking-tight leading-[1.05] max-w-4xl">
-          {title}
+        <h1 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-[1.02] max-w-4xl">
+          <LineReveal lines={[title]} delay={0.08} />
         </h1>
         {subtitle && (
-          <p className="mt-6 font-body text-base md:text-lg max-w-2xl text-white/85 leading-relaxed">
+          <motion.p
+            className="mt-7 font-body text-base md:text-lg max-w-2xl text-white/85 leading-relaxed"
+            initial={reduce ? { opacity: 1 } : { opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+          >
             {subtitle}
-          </p>
+          </motion.p>
         )}
       </div>
     </section>
