@@ -1,12 +1,13 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Check, MapPin, Instagram } from "lucide-react";
+import { ArrowRight, Check, MapPin, Instagram, Mail } from "lucide-react";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import BeforeAfterSlider from "../components/BeforeAfterSlider";
 import { SectionHeader } from "../components/SectionHeader";
 import { Reveal } from "../components/Reveal";
 import { FeaturedProject } from "../components/FeaturedProject";
 import { Reviews } from "../components/Reviews";
+import { QUOTE_MAILTO } from "../lib/contact";
 // Reviews component is parked in components/Reviews.jsx and intentionally
 // NOT rendered — it stays out of the page until real Google reviews are
 // supplied by the owner. No placeholder cards, no sample testimonials.
@@ -59,14 +60,14 @@ export default function HomePage() {
             </p>
 
             <div className="mt-9 flex flex-wrap gap-4">
-              <Link
-                to="/contact"
+              <a
+                href={QUOTE_MAILTO}
                 className="tlb-btn-primary tlb-btn-sheen bg-[#B3C97F] text-[#1F2E16] hover:bg-white"
                 data-testid="hero-quote-cta"
               >
-                Request a Free Quote
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+                Email us now
+                <Mail className="w-4 h-4" />
+              </a>
               <a
                 href="tel:+14379228301"
                 className="tlb-btn-outline border-white text-white bg-transparent hover:bg-white hover:text-[#1F2E16]"
@@ -200,17 +201,17 @@ export default function HomePage() {
               Ready to book a walk-through?
             </h2>
             <p className="font-body text-white/80 mt-2">
-              Free quote, no obligation. We'll get back to you within two business days.
+              Tell us what the yard needs and we'll come back within two business days.
             </p>
           </Reveal>
           <Reveal delay={0.1}>
-            <Link
-              to="/contact"
+            <a
+              href={QUOTE_MAILTO}
               className="tlb-btn-primary tlb-btn-sheen bg-[#B3C97F] text-[#1F2E16] hover:bg-white"
               data-testid="final-cta"
             >
-              Request a Free Quote <ArrowRight className="w-4 h-4" />
-            </Link>
+              Email us now <Mail className="w-4 h-4" />
+            </a>
           </Reveal>
         </div>
       </section>

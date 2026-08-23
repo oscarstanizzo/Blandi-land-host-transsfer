@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from "react-router-dom";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { Menu, X, Phone, Mail, MapPin, Instagram } from "lucide-react";
 import Logo from "./Logo";
+import { QUOTE_MAILTO } from "../lib/contact";
 import { useSmoothScroll } from "../hooks/useSmoothScroll";
 
 const NAV_ITEMS = [
@@ -100,9 +101,9 @@ export const Layout = ({ children }) => {
           </nav>
 
           <div className="hidden xl:block">
-            <Link to="/contact" className="tlb-btn-primary" data-testid="header-cta">
-              Free Quote
-            </Link>
+            <a href={QUOTE_MAILTO} className="tlb-btn-primary" data-testid="header-cta">
+              Email Us
+            </a>
           </div>
 
           <button
@@ -137,13 +138,13 @@ export const Layout = ({ children }) => {
                   {item.label}
                 </NavLink>
               ))}
-              <Link
-                to="/contact"
+              <a
+                href={QUOTE_MAILTO}
                 className="tlb-btn-primary mt-3 w-full"
                 data-testid="mobile-cta"
               >
-                Free Quote
-              </Link>
+                Email Us
+              </a>
             </div>
           </div>
         )}

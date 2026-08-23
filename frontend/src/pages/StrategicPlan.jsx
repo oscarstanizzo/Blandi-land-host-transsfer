@@ -1,8 +1,8 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { Mail } from "lucide-react";
 import { PageHero } from "../components/PageHero";
 import { Reveal } from "../components/Reveal";
+import { QUOTE_MAILTO } from "../lib/contact";
 
 /**
  * The owner's actual direction, in his own words. Four points, nothing else.
@@ -82,13 +82,13 @@ export default function StrategicPlanPage() {
           <h2 className="font-heading font-bold text-2xl md:text-4xl tracking-tight">
             Want your yard on that list?
           </h2>
-          <Link
-            to="/contact"
+          <a
+            href={QUOTE_MAILTO}
             className="tlb-btn-primary bg-[#B3C97F] text-[#1F2E16] hover:bg-white"
             data-testid="direction-cta-btn"
           >
-            Request a quote <ArrowRight className="w-4 h-4" />
-          </Link>
+            Email us now <Mail className="w-4 h-4" />
+          </a>
         </div>
       </section>
     </div>

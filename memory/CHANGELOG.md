@@ -184,3 +184,40 @@ city line without claiming specific areas nobody has confirmed.
     production deployment's environment config and the app redeployed.
 - Darkened the inner-page hero scrim (`PageHero.jsx`) — the eyebrow label was
   low-contrast over the brighter photos (Careers).
+
+## 2026-06-23 — contact form removed, replaced with a pre-filled email
+
+The owner found the server-side email setup too fiddly, so the whole
+send-from-the-website path is gone from the UI.
+
+- **Deleted the contact form** (`Contact.jsx` rewritten). No inputs, no select,
+  no textarea, no axios call, no toasts. The page is now an "Email us now" card:
+  a checklist of what to tell us, a big mailto button, a call button, and the
+  plain address underneath.
+- **Every quote CTA across the app is now a `mailto:`** with the subject and a
+  fill-in-the-blanks body pre-written (name / address / phone / what the yard
+  needs / timing / attach photos): Home hero, Home final CTA, header button
+  ("Email Us"), mobile menu button, About, Where we're headed, Services, plus
+  the matching button in the static hero shell in `public/index.html`.
+  The single source of truth is `src/lib/contact.js` (`QUOTE_MAILTO`) — the
+  shell copy must stay identical to it.
+- `Link`/`ArrowRight` imports cleaned out of the pages that no longer route to
+  /contact for their CTA.
+- Backend left intact on purpose: `POST /api/contact`, `GET /api/contact` and
+  `email_service.py` still exist, and every previously submitted lead is still
+  in MongoDB. Nothing in the frontend calls them now, so
+  `GMAIL_SMTP_APP_PASSWORD` is no longer needed for the site to work.
+- Fixed the inner-page hero scrim properly: it was written as
+  `from-[#1F2E16]/94 via-[#1F2E16]/82` etc., opacity values Tailwind never
+  generated, so **there was no overlay at all** and the eyebrow/subtitle were
+  unreadable over bright photos. Now an explicit rgba `linear-gradient` in
+  `PageHero.jsx`.
+- Added `body { margin: 0 }` to the inline shell CSS so the shell can never
+  paint with the browser's default 8px margin.
+
+Production build re-measured after all of the above
+(1.5 Mbps / 150 ms / 4x CPU / 390x844): **FCP 712 ms, LCP 1980 ms, CLS 0,
+351 KB**, hero request starts at 200 ms.
+NOTE: measuring CLS against the *dev server* shows ~0.9 — that is a CRA
+artifact (dev injects the CSS through JS, so the shell paints unstyled for a
+moment). Only trust `yarn build` + a static server for these numbers.

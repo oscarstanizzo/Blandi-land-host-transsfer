@@ -1,9 +1,9 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { Mail } from "lucide-react";
 import { PageHero } from "../components/PageHero";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { Reveal } from "../components/Reveal";
+import { QUOTE_MAILTO } from "../lib/contact";
 
 // Client's own words. Do not rewrite.
 const SERVICES = [
@@ -86,9 +86,9 @@ export default function ServicesPage() {
       <section className="bg-[#1F2E16] text-white on-dark" data-testid="services-cta">
         <div className="tlb-container py-16 flex flex-col md:flex-row items-center justify-between gap-6">
           <h2 className="font-heading font-bold text-2xl md:text-4xl">Not sure which one you need?</h2>
-          <Link to="/contact" className="tlb-btn-primary bg-[#B3C97F] text-[#1F2E16] hover:bg-white" data-testid="services-cta-btn">
-            Send us a photo <ArrowRight className="w-4 h-4" />
-          </Link>
+          <a href={QUOTE_MAILTO} className="tlb-btn-primary bg-[#B3C97F] text-[#1F2E16] hover:bg-white" data-testid="services-cta-btn">
+            Email us a photo <Mail className="w-4 h-4" />
+          </a>
         </div>
       </section>
     </div>

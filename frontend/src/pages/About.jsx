@@ -1,9 +1,9 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
+import { Mail } from "lucide-react";
 import { PageHero } from "../components/PageHero";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { Reveal } from "../components/Reveal";
+import { QUOTE_MAILTO } from "../lib/contact";
 
 /**
  * Cut from this page, and not to be reinstated without the owner's word:
@@ -118,13 +118,13 @@ export default function AboutPage() {
           <h2 className="font-heading font-bold text-2xl md:text-4xl tracking-tight">
             Tell us what the yard needs.
           </h2>
-          <Link
-            to="/contact"
+          <a
+            href={QUOTE_MAILTO}
             className="tlb-btn-primary bg-[#B3C97F] text-[#1F2E16] hover:bg-white"
             data-testid="about-cta-btn"
           >
-            Get in touch <ArrowRight className="w-4 h-4" />
-          </Link>
+            Email us now <Mail className="w-4 h-4" />
+          </a>
         </div>
       </section>
     </div>
