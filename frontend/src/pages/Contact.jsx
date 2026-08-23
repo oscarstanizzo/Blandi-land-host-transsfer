@@ -74,7 +74,7 @@ export default function ContactPage() {
                     <p className="font-body text-[#242823]/80 mt-1">
                       Someone from Blandi Land will get back to you within two business days. In the meantime you can also reach us at{" "}
                       <a className="underline" href="tel:+14379228301">(437) 922-8301</a> or{" "}
-                      <a className="underline break-all" href="mailto:blandilandsscaping@gmail.com">blandilandsscaping@gmail.com</a>.
+                      <a className="underline break-all" href="mailto:blandilandscaping@gmail.com">blandilandscaping@gmail.com</a>.
                     </p>
                     <button
                       type="button"
@@ -151,7 +151,7 @@ export default function ContactPage() {
                 </li>
                 <li className="flex items-start gap-3">
                   <Mail className="w-5 h-5 mt-0.5 text-[#B3C97F]" />
-                  <a href="mailto:blandilandsscaping@gmail.com" data-testid="contact-email-link" className="hover:text-[#B3C97F] break-all">blandilandsscaping@gmail.com</a>
+                  <a href="mailto:blandilandscaping@gmail.com" data-testid="contact-email-link" className="hover:text-[#B3C97F] break-all">blandilandscaping@gmail.com</a>
                 </li>
                 <li className="flex items-start gap-3">
                   <Instagram className="w-5 h-5 mt-0.5 text-[#B3C97F]" />

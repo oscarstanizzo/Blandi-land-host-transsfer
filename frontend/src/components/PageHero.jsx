@@ -25,7 +25,7 @@ export const PageHero = ({ eyebrow, title, subtitle, image, testid }) => {
         aria-hidden="true"
       />
       <div
-        className="absolute inset-0 bg-gradient-to-br from-[#1F2E16]/92 via-[#1F2E16]/72 to-[#242823]/88"
+        className="absolute inset-0 bg-gradient-to-br from-[#1F2E16]/94 via-[#1F2E16]/82 to-[#242823]/92"
         aria-hidden="true"
       />
       <div className="relative tlb-container py-24 md:py-36 z-[2]">

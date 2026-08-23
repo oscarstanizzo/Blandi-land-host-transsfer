@@ -34,11 +34,11 @@ export default function CareersPage() {
           </Reveal>
           <Reveal delay={0.12}>
             <a
-              href="mailto:blandilandsscaping@gmail.com"
+              href="mailto:blandilandscaping@gmail.com"
               className="mt-10 inline-flex items-center gap-3 font-sub font-semibold text-base md:text-lg text-[#476932] border-b-2 border-[#476932] pb-1 hover:text-[#1F2E16] hover:border-[#1F2E16] transition-colors"
               data-testid="careers-email"
             >
-              <Mail className="w-5 h-5" /> blandilandsscaping@gmail.com
+              <Mail className="w-5 h-5" /> blandilandscaping@gmail.com
             </a>
           </Reveal>
         </div>

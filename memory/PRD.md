@@ -21,7 +21,7 @@ missing it is left out, not filled in.
   leaf `#B3C97F`, paper `#FCFCFA`, stone `#F1F2ED`, line `#E2E4DD`
 - The logo wordmark is `#242823` and may ONLY sit on a light ground
   (`#FCFCFA` / `#F1F2ED`). Never inverted, never recoloured.
-- Contact: `blandilandsscaping@gmail.com`, `(437) 922-8301`,
+- Contact: `blandilandscaping@gmail.com`, `(437) 922-8301`,
   Instagram `@blandi_land` (the only social account).
 - Response-time promise everywhere: **two business days**.
 

@@ -48,7 +48,7 @@ export const Layout = ({ children }) => {
             </span>
             <span className="hidden md:flex items-center gap-1.5">
               <Mail className="w-3.5 h-3.5 text-[#B3C97F]" />
-              <a href="mailto:blandilandsscaping@gmail.com" className="hover:underline">blandilandsscaping@gmail.com</a>
+              <a href="mailto:blandilandscaping@gmail.com" className="hover:underline">blandilandscaping@gmail.com</a>
             </span>
           </div>
           <a
@@ -217,7 +217,7 @@ export const Layout = ({ children }) => {
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-[#B3C97F]" />
-                <a href="mailto:blandilandsscaping@gmail.com" className="hover:text-[#B3C97F] break-all">blandilandsscaping@gmail.com</a>
+                <a href="mailto:blandilandscaping@gmail.com" className="hover:text-[#B3C97F] break-all">blandilandscaping@gmail.com</a>
               </li>
               <li className="flex items-center gap-2">
                 <Instagram className="w-4 h-4 text-[#B3C97F]" />

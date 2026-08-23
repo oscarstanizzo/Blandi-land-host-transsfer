@@ -156,3 +156,31 @@ city line without claiming specific areas nobody has confirmed.
 - Footer, page title, meta and OG descriptions all match.
 - Point 4 still says "one of the names people in Etobicoke give each other" —
   left as the owner wrote it; it reads as the origin story, not a limit.
+
+## 2026-06-23 — quote notification emails + email address correction
+
+- **Corrected the email address everywhere**: `blandilandsscaping@gmail.com`
+  (double s) -> **`blandilandscaping@gmail.com`**. Changed in the top bar,
+  footer, Contact page (info card + success message), Careers, the static hero
+  shell in `public/index.html`, and both Gmail env vars in `backend/.env`.
+  14 occurrences. Verified live on /contact and /careers.
+- **Quote requests now email the owner.** `backend/email_service.py` +
+  `BackgroundTasks` on `POST /api/contact`. Gmail SMTP over SSL (465) from the
+  business account to itself — the most deliverable option while there is no
+  domain to authenticate. `From` is the business address, **`Reply-To` is the
+  customer**, so Reply in Gmail on a phone answers them directly. Phone and
+  email are tap-to-action links in the message body.
+  - The lead is inserted into MongoDB *first*; the mail is scheduled after the
+    response and every exception is swallowed and logged, so an SMTP outage can
+    never turn a saved job into an error for the customer.
+  - `GET /api/health` now reports `email_notifications: true|false` so the wiring
+    can be checked without submitting a form.
+  - Env vars (in `backend/.env`): `GMAIL_SMTP_HOST`, `GMAIL_SMTP_PORT`,
+    `GMAIL_SMTP_USER`, `GMAIL_SMTP_APP_PASSWORD`, `GMAIL_NOTIFICATION_TO`.
+    **`GMAIL_SMTP_APP_PASSWORD` is still empty** — waiting on the owner to
+    generate a Google app password (needs 2-Step Verification on the account).
+    Until then the send is skipped with a warning and the lead is still saved.
+  - The app is now deployed, so the same variable must also be set in the
+    production deployment's environment config and the app redeployed.
+- Darkened the inner-page hero scrim (`PageHero.jsx`) — the eyebrow label was
+  low-contrast over the brighter photos (Careers).

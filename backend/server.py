@@ -1,4 +1,4 @@
-from fastapi import FastAPI, APIRouter, HTTPException
+from fastapi import FastAPI, APIRouter, HTTPException, BackgroundTasks
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
@@ -13,6 +13,8 @@ from datetime import datetime, timezone
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
+
+from email_service import send_contact_notification, email_configured  # noqa: E402
 
 mongo_url = os.environ['MONGO_URL']
 client = AsyncIOMotorClient(mongo_url)
@@ -51,11 +53,11 @@ async def root():
 
 @api_router.get("/health")
 async def health():
-    return {"status": "ok"}
+    return {"status": "ok", "email_notifications": email_configured()}
 
 
 @api_router.post("/contact", response_model=ContactSubmission)
-async def create_contact(payload: ContactSubmissionCreate):
+async def create_contact(payload: ContactSubmissionCreate, background_tasks: BackgroundTasks):
     submission = ContactSubmission(**payload.model_dump())
     doc = submission.model_dump()
     doc['created_at'] = doc['created_at'].isoformat()
@@ -64,6 +66,17 @@ async def create_contact(payload: ContactSubmissionCreate):
     except Exception as exc:  # pragma: no cover
         logging.exception("Failed to insert contact submission")
         raise HTTPException(status_code=500, detail="Could not save submission") from exc
+
+    # After the response, never blocking it. The lead is already saved, so a
+    # mail failure must not surface to the customer.
+    background_tasks.add_task(
+        send_contact_notification,
+        name=submission.name,
+        email=submission.email,
+        phone=submission.phone or "",
+        service=submission.service or "",
+        message=submission.message,
+    )
     return submission
 
 
