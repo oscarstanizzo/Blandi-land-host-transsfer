@@ -116,3 +116,23 @@
   GTA to chase work."* Mississauga IS the GTA, so this now contradicts the rest
   of the site. Left untouched because it is his own wording — he needs to either
   reword it or have that one point removed.
+
+## 2026-06-23 — Noah on the job
+
+- Added the crew photo that was outstanding from the earlier list: Noah beside a
+  loaded disposal bin (`noah-loaded-bin`, 4 widths, q72 progressive JPEG).
+- It now leads the **About** page intro, captioned "Noah / Bin loaded at the end
+  of a clear-out. It leaves with us." — it puts a face beside "one crew, start
+  to finish", backs up the haul-away claim visually, and Larissa's review names
+  him. The planting-bed photo it replaced is still on Services and in the
+  Gallery.
+- Also added to the Gallery as a new "Cleanups & clear-outs" group (now 7
+  groups / 21 photos).
+- Not used on "Where we're headed" — that page is stronger as four numbered
+  statements with no images competing, and reusing the same photo twice would
+  weaken it. Say the word and I'll place it there too.
+
+- Added `cedars-rock-strip-hostas` (cedars along a weathered fence in a river
+  rock strip, hostas under the tree) to the Gallery's "Fence & hedge" group.
+  Story letterbox bands auto-trimmed on all four edges before resizing.
+  Gallery is now 7 groups / 22 photos, zero broken images, lightbox verified.

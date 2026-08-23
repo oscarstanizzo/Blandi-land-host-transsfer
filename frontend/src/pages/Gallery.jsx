@@ -54,9 +54,16 @@ const GROUPS = [
     ],
   },
   {
+    heading: "Cleanups & clear-outs",
+    items: [
+      { name: "noah-loaded-bin", alt: "Noah beside a disposal bin loaded with lumber, board and old fixtures cleared out of a property." },
+    ],
+  },
+  {
     heading: "Fence & hedge",
     items: [
       { name: "cedar-hedge-stained-fence", alt: "Row of emerald cedars planted as a privacy hedge along a new cedar fence, beside a grey composite deck." },
+      { name: "cedars-rock-strip-hostas", alt: "Cedars planted the length of a weathered backyard fence in a river rock strip, with hostas massed under the tree and the lawn edged clean against the stone." },
     ],
   },
 ];

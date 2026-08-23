@@ -42,7 +42,7 @@ export default function AboutPage() {
       />
 
       <section className="tlb-section bg-[#FCFCFA]" data-testid="about-intro">
-        <div className="tlb-container grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="tlb-container grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           <div className="lg:col-span-7">
             <Reveal>
               <p className="font-heading font-bold text-2xl md:text-4xl leading-[1.15] tracking-tight text-[#242823]">
@@ -58,14 +58,26 @@ export default function AboutPage() {
             </Reveal>
           </div>
           <div className="lg:col-span-5">
-            <Reveal delay={0.15} className="tlb-frame">
-              <ResponsiveImage
-                name="new-planting-timber-edge"
-                alt="New planting bed between an interlock walkway and a timber edge, freshly mulched"
-                sizes="(max-width: 1024px) 100vw, 460px"
-                className="w-full h-auto"
-                testid="about-image"
-              />
+            <Reveal delay={0.15}>
+              <figure>
+                <div className="tlb-frame relative">
+                  <ResponsiveImage
+                    name="noah-loaded-bin"
+                    alt="Noah standing beside a disposal bin loaded with lumber, board and old fixtures cleared out of a job"
+                    sizes="(max-width: 1024px) 100vw, 460px"
+                    className="w-full h-auto"
+                    testid="about-image"
+                  />
+                  <span className="tlb-spotlight" aria-hidden="true" />
+                </div>
+                <figcaption className="mt-3 font-sub text-xs uppercase tracking-widest text-[#63685E]">
+                  <span className="text-[#476932] font-semibold">Noah</span>
+                  <span className="mx-2 opacity-40">/</span>
+                  <span className="normal-case tracking-normal font-body text-sm text-[#242823]/75">
+                    Bin loaded at the end of a clear-out. It leaves with us.
+                  </span>
+                </figcaption>
+              </figure>
             </Reveal>
           </div>
         </div>
