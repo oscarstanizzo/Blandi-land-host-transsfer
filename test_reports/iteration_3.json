@@ -1,0 +1,26 @@
+{
+  "summary": "Frontend-only verification of the two Contact-page map bug fixes (Apple Maps link, Leaflet flag attribution) plus map behaviour, mobile viewport, and full-site regressions (no contact form, mailto CTAs, all routes, redirects, static #hero-photo). All requested checks PASS. Only finding is a pre-existing framer-motion console warning on every PageHero page (non-blocking) and a dead data-testid on MapContainer which I fixed.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "All pages using PageHero (/about, /services, /gallery, /strategic-plan, /careers, /contact)", "issues": ["framer-motion console warning on every load: \"Please ensure that the container has a non-static position, like 'relative', 'fixed', or 'absolute' to ensure scroll offset is calculated correctly.\" Emitted by useScroll({target: ref, offset: [...]}) in PageHero.jsx:8 — the section itself is position:relative, so the offending element is a static ancestor (App/Layout wrapper or #root). Home (/) is clean because it has no PageHero. Cosmetic only; parallax still works and there are ZERO console errors anywhere."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional/low: silence the framer-motion useScroll non-static-container warning on PageHero pages (add position:relative to the static wrapper ancestor, e.g. .App / Layout main, or drop the offset option)."
+  ],
+  "critical_code_review_comments": [
+    "ServiceAreaMap.jsx had data-testid on <MapContainer>; react-leaflet does not forward unknown props to the DOM, so the attribute never rendered (verified: 0 matches). Moved it to the wrapper div — now present. Keep testids on plain DOM wrappers for react-leaflet.",
+    "APPLE_MAPS_URL is a hardcoded literal in the component; fine for a static marketing site, but consider co-locating it in src/lib/contact.js with the other single-source-of-truth contact constants."
+  ],
+  "updated_files": ["/app/frontend/src/components/ServiceAreaMap.jsx"],
+  "success_rate": {"backend": "not tested (skipped per request)", "frontend": "100%"},
+  "seed_data_creation": "none",
+  "should_call_test_agent_after_fix": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified on preview URL. BUG1: [data-testid=open-in-apple-maps] visible, href=https://maps.apple.com/?q=Toronto,+Ontario&ll=43.66,-79.46&z=10, target=_blank, rel='noopener noreferrer', elementFromPoint at its centre returns the anchor itself (not covered by zoom controls/attribution), and clicking really opens a new tab to maps.apple.com while /contact stays put. BUG2: .leaflet-control-attribution innerHTML is exactly '© <a osm>OpenStreetMap</a> © <a carto>CARTO</a>' — 0 <svg>, 0 <img>, no 'Leaflet' prefix, both credit links present. Map: .leaflet-container renders, 18/18 tiles loaded (no grey tiles), 1 overlay-pane path with stroke #C5221F, stroke-dasharray '5 6', fill none covering Toronto+Mississauga. Wheel over map does NOT change tile-container transform (scrollWheelZoom off) while '+' does (scale 1.13 -> 2.26). Suspense 'Loading map…' fallback appears at DOMContentLoaded then resolves with no errors. Mobile 390x844: scrollWidth==innerWidth (no horizontal overflow), Open in Maps visible and hit-testable. Regressions: /contact has 0 form/input/select/textarea; email-us-cta href starts with mailto:blandilandscaping@gmail.com?subject=. All 7 routes load with 0 console errors and 0 broken images; /community and /no-such-page-xyz both land on /. #hero-photo img is display:block h=512 on / and display:none h=0 on every other route, and returns to display:block after nav-clicking Home from /about. Only remaining noise = the framer-motion PageHero warning above.",
+  "rca_of_the_issue": "Both reported bugs are fixed as designed: attributionControl={false} + <AttributionControl prefix={false} /> removes Leaflet's default prefix (which carries the flag SVG) while keeping the required OSM/CARTO credits; the absolutely positioned z-[1000] anchor sits above Leaflet's control panes (zoom controls are z-index 800/1000 at top-left, attribution bottom-right) so it is unobstructed. The only stale defect found was a non-rendering data-testid on MapContainer (react-leaflet prop filtering), fixed by moving it to the wrapper div."
+}

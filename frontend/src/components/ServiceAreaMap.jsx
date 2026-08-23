@@ -1,56 +1,68 @@
 import React from "react";
-import { MapContainer, TileLayer, Polygon, Tooltip } from "react-leaflet";
+import { MapContainer, TileLayer, GeoJSON, AttributionControl } from "react-leaflet";
+import { ExternalLink } from "lucide-react";
 import "leaflet/dist/leaflet.css";
+import serviceArea from "../data/serviceArea.json";
 
 /**
- * Service-area map. Replaces the Google Maps embed, which can only outline one
- * municipality at a time — this draws a single dashed boundary around the whole
- * area the crew works: Toronto plus Mississauga.
+ * Service-area map, styled to read like the Google embed it replaced: same
+ * road-map look, same thin red dashed municipal outline, no fill.
  *
- * The outline is an approximation for illustration, not a survey line. Keep the
- * "approximate" caption whenever this is shown.
+ * A Google embed can only outline one municipality per query, which is why it
+ * could never cover Toronto *and* Mississauga. The boundary here is the real
+ * thing: the OSM administrative relations for the City of Toronto (324211) and
+ * the City of Mississauga (1954127), merged into one ring and simplified to
+ * ~2.5 KB. Regenerate from those relation IDs if the outline ever needs to
+ * change; don't hand-draw it.
+ *
+ * attributionControl is off and re-added with prefix={false} on purpose: the
+ * default Leaflet prefix carries a flag graphic we don't want on a client site.
+ * The tile/data credits stay, because CARTO and OSM require them.
  */
-const SERVICE_AREA = [
-  [43.855, -79.639], // Steeles at the Etobicoke Creek, NW corner of Toronto
-  [43.855, -79.16], // Steeles across the top of the city
-  [43.79, -79.11], // east edge of Scarborough
-  [43.6, -79.17], // down to the lake at the Bluffs
-  [43.585, -79.5], // lakeshore west through the city
-  [43.545, -79.58], // Humber Bay into Etobicoke's lakeshore
-  [43.5, -79.63], // Lakeview / Port Credit
-  [43.47, -79.72], // Clarkson, southwest end of Mississauga
-  [43.53, -79.83], // west edge, Winston Churchill
-  [43.65, -79.81], // Meadowvale
-  [43.72, -79.68], // Derry, north Mississauga
-  [43.75, -79.62], // back up the Etobicoke Creek line
+const OUTLINE = {
+  color: "#C5221F",
+  weight: 2,
+  dashArray: "5 6",
+  fill: false,
+  interactive: false,
+};
+
+const BOUNDS = [
+  [43.47, -79.82],
+  [43.86, -79.11],
 ];
 
+// Universal link: opens the Maps app on iPhone, iPad and Mac, and Apple's web
+// map everywhere else.
+const APPLE_MAPS_URL = "https://maps.apple.com/?q=Toronto,+Ontario&ll=43.66,-79.46&z=10";
+
 export const ServiceAreaMap = () => (
-  <div className="relative">
+  <div className="relative" data-testid="service-area-map">
     <MapContainer
-      center={[43.67, -79.48]}
-      zoom={10}
+      bounds={BOUNDS}
+      boundsOptions={{ padding: [8, 8] }}
+      zoomSnap={0}
       scrollWheelZoom={false}
-      style={{ height: "420px", width: "100%" }}
-      data-testid="service-area-map"
+      attributionControl={false}
+      style={{ height: "460px", width: "100%" }}
     >
       <TileLayer
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+        url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
       />
-      <Polygon
-        positions={SERVICE_AREA}
-        pathOptions={{
-          color: "#C0392B",
-          weight: 3,
-          dashArray: "8 8",
-          fillColor: "#476932",
-          fillOpacity: 0.1,
-        }}
-      >
-        <Tooltip sticky>Blandi Land service area</Tooltip>
-      </Polygon>
+      <AttributionControl position="bottomright" prefix={false} />
+      <GeoJSON data={serviceArea} style={() => OUTLINE} />
     </MapContainer>
+
+    <a
+      href={APPLE_MAPS_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="absolute top-4 right-4 z-[1000] inline-flex items-center gap-2 bg-white text-[#242823] font-sub font-semibold text-xs uppercase tracking-widest px-4 py-2.5 border border-[#E2E4DD] shadow-md hover:bg-[#F1F2ED] transition-colors"
+      data-testid="open-in-apple-maps"
+    >
+      Open in Maps <ExternalLink className="w-3.5 h-3.5" />
+    </a>
   </div>
 );
 
