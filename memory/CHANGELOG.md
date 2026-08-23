@@ -95,3 +95,24 @@
   the GTA to chase work." Toronto proper is not the GTA, so it does not strictly
   contradict the new positioning, but it reads narrower than the rest of the
   site and only the owner can reword it.
+
+## 2026-06-23 (later still) — review CTA, Mississauga added
+
+- Added a **"Write a Google review"** panel to the reviews section on Home
+  (`data-testid=write-review-panel` / `write-review-cta`). It opens a Google
+  search for the business in a new tab, which is where the review box lives.
+  `WRITE_REVIEW_URL` in `components/Reviews.jsx` should be swapped for
+  `https://search.google.com/local/writereview?placeid=<PLACE_ID>` as soon as
+  the owner supplies his Google Business Profile Place ID — that drops the
+  customer straight into the star box with no searching.
+- Footprint widened again: **"Toronto & Mississauga, started in Etobicoke"**
+  across the hero badge, hero copy, stat strip, top bar, footer, About, Gallery,
+  Contact service area, page title and meta/OG tags. Embedded map now opens at
+  zoom 10 so Mississauga is in frame.
+- **Fake reviews requested a third time and declined a third time.** The reason
+  is written into the top of `components/Reviews.jsx` so it survives handoffs.
+- ⚠️ OPEN CONTRADICTION: the owner's verbatim point on "Where we're headed"
+  still reads *"Etobicoke, for now. We are not spreading ourselves across the
+  GTA to chase work."* Mississauga IS the GTA, so this now contradicts the rest
+  of the site. Left untouched because it is his own wording — he needs to either
+  reword it or have that one point removed.

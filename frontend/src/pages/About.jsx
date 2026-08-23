@@ -36,7 +36,7 @@ export default function AboutPage() {
     <div data-testid="about-page">
       <PageHero
         eyebrow="About"
-        title="Landscaping and property maintenance, all over Toronto."
+        title="Landscaping and property maintenance, across Toronto and Mississauga."
         image="/photos/mulch-backyard-japanese-maple-1400.jpg"
         testid="about-hero"
       />
@@ -46,7 +46,7 @@ export default function AboutPage() {
           <div className="lg:col-span-7">
             <Reveal>
               <p className="font-heading font-bold text-2xl md:text-4xl leading-[1.15] tracking-tight text-[#242823]">
-                Blandi Land does landscaping and property maintenance all over Toronto.
+                Blandi Land does landscaping and property maintenance across Toronto and Mississauga. It started in Etobicoke.
               </p>
             </Reveal>
             <Reveal delay={0.1}>
