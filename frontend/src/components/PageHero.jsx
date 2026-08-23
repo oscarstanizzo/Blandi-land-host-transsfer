@@ -14,8 +14,8 @@ export const PageHero = ({ eyebrow, title, subtitle, image, testid }) => {
       <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
       <div className="relative tlb-container py-24 md:py-36">
         {eyebrow && (
-          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[#81C784] font-sub font-semibold mb-5">
-            <span className="inline-block w-8 h-px bg-[#81C784]" />
+          <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[#B3C97F] font-sub font-semibold mb-5">
+            <span className="inline-block w-8 h-px bg-[#B3C97F]" />
             {eyebrow}
           </div>
         )}

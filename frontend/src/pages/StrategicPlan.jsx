@@ -7,7 +7,7 @@ const SWOT = [
   {
     title: "Strengths",
     icon: Trophy,
-    bg: "#2E7D32",
+    bg: "#476932",
     fg: "white",
     items: [
       "Strong local Etobicoke brand identity and recall",
@@ -32,7 +32,7 @@ const SWOT = [
   {
     title: "Opportunities",
     icon: TrendingUp,
-    bg: "#81C784",
+    bg: "#B3C97F",
     fg: "black",
     items: [
       "Expand to neighbouring cities (Burlington, Stoney Creek)",
@@ -62,7 +62,7 @@ const OBJECTIVES = [
 ];
 
 const PROJECTS = [
-  { title: "Social Media Marketing Campaign", desc: "Quarterly Instagram, TikTok and Facebook campaigns showcasing transformations and the Green Communities Program." },
+  { title: "Social Media Marketing Campaign", desc: "Quarterly Instagram campaigns showcasing recent transformations." },
   { title: "Equipment Investment", desc: "Purchase two additional commercial mowers and a dedicated landscape installation trailer to expand crew capacity." },
   { title: "Community Partnerships", desc: "Formal partnerships with the City of Etobicoke, local schools and three community garden organizations." },
 ];
@@ -88,13 +88,13 @@ export default function StrategicPlanPage() {
       {/* Mission & Vision */}
       <section className="tlb-section bg-white" data-testid="strategic-mission-vision">
         <div className="tlb-container grid md:grid-cols-2 gap-6">
-          <div className="border-l-8 border-[#2E7D32] bg-[#F6F8F5] p-10" data-testid="sp-mission">
+          <div className="border-l-8 border-[#476932] bg-[#F1F2ED] p-10" data-testid="sp-mission">
             <div className="tlb-eyebrow mb-3">Mission</div>
             <p className="font-heading font-bold text-xl md:text-2xl text-black leading-snug">
               To help Etobicoke customers maintain beautiful, healthy, well-kept outdoor spaces through reliable service, skilled employees and environmentally responsible practices.
             </p>
           </div>
-          <div className="border-l-8 border-black bg-[#F6F8F5] p-10" data-testid="sp-vision">
+          <div className="border-l-8 border-black bg-[#F1F2ED] p-10" data-testid="sp-vision">
             <div className="tlb-eyebrow mb-3">Vision</div>
             <p className="font-heading font-bold text-xl md:text-2xl text-black leading-snug">
               To become the most respected and recognizable lawn care and landscaping company in the Etobicoke area through excellence, growth, and sustainable practices.
@@ -104,7 +104,7 @@ export default function StrategicPlanPage() {
       </section>
 
       {/* SWOT */}
-      <section className="tlb-section bg-[#F6F8F5]" data-testid="swot-section">
+      <section className="tlb-section bg-[#F1F2ED]" data-testid="swot-section">
         <div className="tlb-container">
           <SectionHeader eyebrow="SWOT Analysis" title="Where we stand. Where we're going." align="center" />
           <div className="grid md:grid-cols-2 gap-6 mt-14">
@@ -113,7 +113,7 @@ export default function StrategicPlanPage() {
               const styles = {
                 backgroundColor: s.bg,
                 color: s.fg,
-                border: s.border ? "1px solid #E5E7EB" : "none",
+                border: s.border ? "1px solid #E2E4DD" : "none",
               };
               return (
                 <div key={i} className="p-8 md:p-10" style={styles} data-testid={`swot-${s.title.toLowerCase()}`}>
@@ -141,9 +141,9 @@ export default function StrategicPlanPage() {
       <section className="tlb-section bg-white" data-testid="smart-goal-section">
         <div className="tlb-container">
           <SectionHeader eyebrow="SMART Goal" title="Our 5-year commitment." />
-          <div className="mt-10 bg-[#2E7D32] text-white p-10 md:p-14 border-l-8 border-black" data-testid="smart-goal-card">
+          <div className="mt-10 bg-[#476932] text-white p-10 md:p-14 border-l-8 border-black" data-testid="smart-goal-card">
             <p className="font-heading font-bold text-2xl md:text-4xl leading-tight">
-              Within five years, Blandi Land will <span className="text-[#81C784]">double its customer base</span>, expand services throughout Etobicoke, <span className="text-[#81C784]">increase annual revenue by 40%</span>, and maintain a customer satisfaction rating of <span className="text-[#81C784]">at least 90%</span>.
+              Within five years, Blandi Land will <span className="text-[#B3C97F]">double its customer base</span>, expand services throughout Etobicoke, <span className="text-[#B3C97F]">increase annual revenue by 40%</span>, and maintain a customer satisfaction rating of <span className="text-[#B3C97F]">at least 90%</span>.
             </p>
             <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mt-10 pt-10 border-t border-white/20">
               {[
@@ -154,7 +154,7 @@ export default function StrategicPlanPage() {
                 { l: "Time-Bound", v: "5-year horizon" },
               ].map((s, i) => (
                 <div key={i} className="text-center" data-testid={`smart-${s.l.toLowerCase()}`}>
-                  <div className="font-heading font-extrabold text-3xl text-[#81C784]">{s.l[0]}</div>
+                  <div className="font-heading font-extrabold text-3xl text-[#B3C97F]">{s.l[0]}</div>
                   <div className="font-sub text-xs uppercase tracking-widest mt-1">{s.l}</div>
                   <div className="font-body text-xs mt-2 text-white/80">{s.v}</div>
                 </div>
@@ -165,7 +165,7 @@ export default function StrategicPlanPage() {
       </section>
 
       {/* Objectives */}
-      <section className="tlb-section bg-[#F6F8F5]" data-testid="objectives-section">
+      <section className="tlb-section bg-[#F1F2ED]" data-testid="objectives-section">
         <div className="tlb-container">
           <SectionHeader eyebrow="Objectives" title="Three measurable pillars supporting the SMART goal." align="center" />
           <div className="grid md:grid-cols-3 gap-6 mt-14">
@@ -173,7 +173,7 @@ export default function StrategicPlanPage() {
               const Icon = o.icon;
               return (
                 <div key={i} className="tlb-card" data-testid={`objective-${i}`}>
-                  <div className="w-14 h-14 bg-[#2E7D32] text-white inline-flex items-center justify-center mb-5">
+                  <div className="w-14 h-14 bg-[#476932] text-white inline-flex items-center justify-center mb-5">
                     <Icon className="w-7 h-7" />
                   </div>
                   <h3 className="font-sub font-semibold text-xl text-black">{o.title}</h3>
@@ -191,8 +191,8 @@ export default function StrategicPlanPage() {
           <SectionHeader eyebrow="Projects" title="Concrete actions, executed this year." />
           <div className="grid md:grid-cols-3 gap-6 mt-12">
             {PROJECTS.map((p, i) => (
-              <div key={i} className="border-l-4 border-[#2E7D32] bg-[#F6F8F5] p-8" data-testid={`project-${i}`}>
-                <div className="font-heading font-extrabold text-3xl text-[#81C784]">{String(i + 1).padStart(2, "0")}</div>
+              <div key={i} className="border-l-4 border-[#476932] bg-[#F1F2ED] p-8" data-testid={`project-${i}`}>
+                <div className="font-heading font-extrabold text-3xl text-[#B3C97F]">{String(i + 1).padStart(2, "0")}</div>
                 <h3 className="mt-3 font-sub font-semibold text-lg text-black">{p.title}</h3>
                 <p className="mt-2 font-body text-sm text-black/75 leading-relaxed">{p.desc}</p>
               </div>
@@ -209,8 +209,8 @@ export default function StrategicPlanPage() {
             {KPIS.map((k, i) => {
               const Icon = k.icon;
               return (
-                <div key={i} className="border border-white/15 p-8 text-center hover:border-[#81C784] transition" data-testid={`kpi-${i}`}>
-                  <Icon className="w-8 h-8 text-[#81C784] mx-auto" />
+                <div key={i} className="border border-white/15 p-8 text-center hover:border-[#B3C97F] transition" data-testid={`kpi-${i}`}>
+                  <Icon className="w-8 h-8 text-[#B3C97F] mx-auto" />
                   <div className="mt-4 font-heading font-extrabold text-2xl md:text-3xl text-white">{k.value}</div>
                   <div className="mt-2 font-sub text-xs uppercase tracking-widest text-white/70">{k.label}</div>
                 </div>

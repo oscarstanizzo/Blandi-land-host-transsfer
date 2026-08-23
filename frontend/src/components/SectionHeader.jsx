@@ -6,7 +6,7 @@ export const SectionHeader = ({ eyebrow, title, subtitle, align = "left", testid
     <div className={`max-w-3xl ${alignClasses}`} data-testid={testid}>
       {eyebrow && (
         <div className="tlb-eyebrow mb-4">
-          <span className="inline-block w-8 h-px bg-[#2E7D32]" />
+          <span className="inline-block w-8 h-px bg-[#476932]" />
           {eyebrow}
         </div>
       )}

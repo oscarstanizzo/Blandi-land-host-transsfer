@@ -123,7 +123,7 @@ export default function CareersPage() {
       </section>
 
       {/* Job listings */}
-      <section className="tlb-section bg-[#F6F8F5]" data-testid="job-listings">
+      <section className="tlb-section bg-[#F1F2ED]" data-testid="job-listings">
         <div className="tlb-container space-y-8">
           <SectionHeader
             eyebrow="Open Positions"
@@ -133,17 +133,17 @@ export default function CareersPage() {
           {JOBS.map((job, i) => (
             <article
               key={i}
-              className="bg-white border border-[#E5E7EB] p-8 md:p-10"
+              className="bg-white border border-[#E2E4DD] p-8 md:p-10"
               data-testid={`job-${i}`}
             >
-              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-[#E5E7EB]">
+              <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-[#E2E4DD]">
                 <div>
                   <div className="tlb-eyebrow mb-2 flex items-center gap-2">
                     <Briefcase className="w-4 h-4" /> {job.type}
                   </div>
                   <h3 className="font-heading font-bold text-2xl md:text-3xl text-black">{job.title}</h3>
                 </div>
-                <div className="flex items-center gap-2 font-sub font-semibold text-[#2E7D32]">
+                <div className="flex items-center gap-2 font-sub font-semibold text-[#476932]">
                   <DollarSign className="w-5 h-5" /> {job.salary}
                 </div>
               </div>
@@ -152,37 +152,37 @@ export default function CareersPage() {
 
               <div className="grid md:grid-cols-3 gap-8 mt-8">
                 <div>
-                  <h4 className="font-sub font-semibold text-sm uppercase tracking-widest text-[#2E7D32] mb-3">Responsibilities</h4>
+                  <h4 className="font-sub font-semibold text-sm uppercase tracking-widest text-[#476932] mb-3">Responsibilities</h4>
                   <ul className="space-y-2 font-body text-sm text-black/80">
                     {job.responsibilities.map((r) => (
-                      <li key={r} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#2E7D32] mt-0.5 flex-shrink-0" />{r}</li>
+                      <li key={r} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#476932] mt-0.5 flex-shrink-0" />{r}</li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-sub font-semibold text-sm uppercase tracking-widest text-[#2E7D32] mb-3">Qualifications</h4>
+                  <h4 className="font-sub font-semibold text-sm uppercase tracking-widest text-[#476932] mb-3">Qualifications</h4>
                   <ul className="space-y-2 font-body text-sm text-black/80">
                     {job.qualifications.map((r) => (
-                      <li key={r} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#2E7D32] mt-0.5 flex-shrink-0" />{r}</li>
+                      <li key={r} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#476932] mt-0.5 flex-shrink-0" />{r}</li>
                     ))}
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-sub font-semibold text-sm uppercase tracking-widest text-[#2E7D32] mb-3">Benefits</h4>
+                  <h4 className="font-sub font-semibold text-sm uppercase tracking-widest text-[#476932] mb-3">Benefits</h4>
                   <ul className="space-y-2 font-body text-sm text-black/80">
                     {job.benefits.map((r) => (
-                      <li key={r} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#2E7D32] mt-0.5 flex-shrink-0" />{r}</li>
+                      <li key={r} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-[#476932] mt-0.5 flex-shrink-0" />{r}</li>
                     ))}
                   </ul>
                 </div>
               </div>
 
-              <div className="mt-8 pt-6 border-t border-[#E5E7EB] flex flex-wrap items-center gap-4">
+              <div className="mt-8 pt-6 border-t border-[#E2E4DD] flex flex-wrap items-center gap-4">
                 <Link to="/contact" className="tlb-btn-primary" data-testid={`apply-${i}`}>
                   Apply Now <ArrowRight className="w-4 h-4" />
                 </Link>
-                <a href="mailto:careers@blandiland.ca" className="inline-flex items-center gap-2 font-sub font-semibold text-sm text-black hover:text-[#2E7D32]">
-                  <Mail className="w-4 h-4" /> careers@blandiland.ca
+                <a href="mailto:blandilandsscaping@gmail.com" className="inline-flex items-center gap-2 font-sub font-semibold text-sm text-black hover:text-[#476932]">
+                  <Mail className="w-4 h-4" /> blandilandsscaping@gmail.com
                 </a>
               </div>
             </article>

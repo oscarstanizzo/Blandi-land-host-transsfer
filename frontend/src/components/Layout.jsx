@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, Mail, MapPin, Facebook, Instagram, Linkedin } from "lucide-react";
+import { Menu, X, Phone, Mail, MapPin, Instagram } from "lucide-react";
 import Logo from "./Logo";
 
 const NAV_ITEMS = [
@@ -24,35 +24,44 @@ export const Layout = ({ children }) => {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-white" data-testid="layout-root">
-      {/* Top bar */}
-      <div className="bg-[#000] text-white text-xs" data-testid="top-bar">
+    <div className="min-h-screen flex flex-col bg-[#FCFCFA]" data-testid="layout-root">
+      {/* Top bar (dark ground) */}
+      <div className="bg-[#1F2E16] text-white text-xs on-dark" data-testid="top-bar">
         <div className="tlb-container py-2 flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-5 font-sub">
             <span className="flex items-center gap-1.5">
-              <MapPin className="w-3.5 h-3.5 text-[#81C784]" /> Etobicoke, Ontario
+              <MapPin className="w-3.5 h-3.5 text-[#B3C97F]" /> Etobicoke, Toronto
             </span>
             <span className="hidden sm:flex items-center gap-1.5">
-              <Phone className="w-3.5 h-3.5 text-[#81C784]" /> (416) 555-0184
+              <Phone className="w-3.5 h-3.5 text-[#B3C97F]" />
+              <a href="tel:+14379228301" className="hover:underline">(437) 922-8301</a>
             </span>
             <span className="hidden md:flex items-center gap-1.5">
-              <Mail className="w-3.5 h-3.5 text-[#81C784]" /> hello@blandiland.ca
+              <Mail className="w-3.5 h-3.5 text-[#B3C97F]" />
+              <a href="mailto:blandilandsscaping@gmail.com" className="hover:underline">blandilandsscaping@gmail.com</a>
             </span>
           </div>
-          <div className="hidden sm:block font-sub uppercase tracking-widest text-[10px] text-[#81C784]">
-            Mon–Sat · 7AM–7PM
-          </div>
+          <a
+            href="https://www.instagram.com/blandi_land"
+            target="_blank"
+            rel="me noopener"
+            aria-label="Blandi Land on Instagram (@blandi_land)"
+            className="hidden sm:flex items-center gap-1.5 font-sub uppercase tracking-widest text-[10px] text-[#B3C97F] hover:text-white"
+            data-testid="top-instagram"
+          >
+            <Instagram className="w-3.5 h-3.5" /> @blandi_land
+          </a>
         </div>
       </div>
 
-      {/* Header */}
+      {/* Header (light ground for logo) */}
       <header
-        className="sticky top-0 z-50 bg-white/95 backdrop-blur-xl border-b border-[#E5E7EB]"
+        className="sticky top-0 z-50 bg-[#FCFCFA]/95 backdrop-blur-xl border-b border-[#E2E4DD]"
         data-testid="site-header"
       >
         <div className="tlb-container flex items-center justify-between h-20">
-          <Link to="/" data-testid="header-logo-link">
-            <Logo />
+          <Link to="/" data-testid="header-logo-link" aria-label="Blandi Land — home">
+            <Logo variant="header" className="h-14 w-auto" />
           </Link>
 
           <nav className="hidden xl:flex items-center gap-7" data-testid="desktop-nav">
@@ -64,8 +73,8 @@ export const Layout = ({ children }) => {
                 className={({ isActive }) =>
                   `tlb-link relative pb-1 ${
                     isActive
-                      ? "text-[#2E7D32] border-b-2 border-[#2E7D32]"
-                      : "text-black hover:text-[#2E7D32]"
+                      ? "text-[#476932] border-b-2 border-[#476932]"
+                      : "text-[#242823] hover:text-[#476932]"
                   }`
                 }
                 end={item.to === "/"}
@@ -84,7 +93,8 @@ export const Layout = ({ children }) => {
           <button
             type="button"
             aria-label="Toggle menu"
-            className="xl:hidden p-2 text-black"
+            aria-expanded={mobileOpen}
+            className="xl:hidden p-2 text-[#242823]"
             onClick={() => setMobileOpen((v) => !v)}
             data-testid="mobile-menu-toggle"
           >
@@ -93,7 +103,7 @@ export const Layout = ({ children }) => {
         </div>
 
         {mobileOpen && (
-          <div className="xl:hidden border-t border-[#E5E7EB] bg-white" data-testid="mobile-nav">
+          <div className="xl:hidden border-t border-[#E2E4DD] bg-[#FCFCFA]" data-testid="mobile-nav">
             <div className="tlb-container py-4 flex flex-col gap-1">
               {NAV_ITEMS.map((item) => (
                 <NavLink
@@ -103,8 +113,8 @@ export const Layout = ({ children }) => {
                   className={({ isActive }) =>
                     `py-3 px-2 font-sub text-sm uppercase tracking-wider border-l-4 ${
                       isActive
-                        ? "border-[#2E7D32] text-[#2E7D32] bg-[#F6F8F5]"
-                        : "border-transparent text-black hover:text-[#2E7D32]"
+                        ? "border-[#476932] text-[#476932] bg-[#F1F2ED]"
+                        : "border-transparent text-[#242823] hover:text-[#476932]"
                     }`
                   }
                   end={item.to === "/"}
@@ -128,38 +138,37 @@ export const Layout = ({ children }) => {
         {children}
       </main>
 
-      {/* Footer */}
-      <footer className="bg-[#2E7D32] text-white mt-0" data-testid="site-footer">
+      {/* Footer (dark ground). Logo sits on a white plate — the wordmark is
+          #242823 and would disappear on dark. Do not invert or recolour. */}
+      <footer className="bg-[#1F2E16] text-white on-dark mt-0" data-testid="site-footer">
         <div className="tlb-container py-16 grid md:grid-cols-4 gap-10">
           <div className="md:col-span-1">
-            <div className="bg-white p-3 inline-block">
-              <Logo />
+            <div className="bg-[#FCFCFA] p-4 inline-block">
+              <Logo variant="footer" />
             </div>
-            <p className="mt-5 font-body text-sm leading-relaxed text-white/85 max-w-xs">
-              Professional lawn care and landscaping with a commitment to greener communities in
-              Etobicoke, Ontario.
+            <p className="mt-5 font-body text-sm leading-relaxed text-white/90 max-w-xs">
+              Landscape design and maintenance across Etobicoke, Toronto.
             </p>
             <div className="flex gap-3 mt-5">
-              <a href="#" aria-label="Facebook" className="p-2 border border-white/30 hover:bg-white hover:text-[#2E7D32] transition" data-testid="social-facebook">
-                <Facebook className="w-4 h-4" />
-              </a>
-              <a href="#" aria-label="Instagram" className="p-2 border border-white/30 hover:bg-white hover:text-[#2E7D32] transition" data-testid="social-instagram">
+              <a
+                href="https://www.instagram.com/blandi_land"
+                target="_blank"
+                rel="me noopener"
+                aria-label="Blandi Land on Instagram (@blandi_land)"
+                className="p-2 border border-white/40 hover:bg-[#FCFCFA] hover:text-[#1F2E16] transition-colors"
+                data-testid="social-instagram"
+              >
                 <Instagram className="w-4 h-4" />
-              </a>
-              <a href="#" aria-label="LinkedIn" className="p-2 border border-white/30 hover:bg-white hover:text-[#2E7D32] transition" data-testid="social-linkedin">
-                <Linkedin className="w-4 h-4" />
               </a>
             </div>
           </div>
 
           <div>
-            <h4 className="font-heading font-bold uppercase text-sm tracking-widest mb-4">
-              Explore
-            </h4>
-            <ul className="space-y-2 font-body text-sm text-white/85">
+            <h4 className="font-heading font-bold uppercase text-sm tracking-widest mb-4">Explore</h4>
+            <ul className="space-y-2 font-body text-sm text-white/90">
               {NAV_ITEMS.slice(0, 4).map((i) => (
                 <li key={i.to}>
-                  <Link to={i.to} className="hover:text-[#81C784] transition" data-testid={`footer-${i.testid}`}>
+                  <Link to={i.to} className="hover:text-[#B3C97F] transition-colors" data-testid={`footer-${i.testid}`}>
                     {i.label}
                   </Link>
                 </li>
@@ -168,13 +177,11 @@ export const Layout = ({ children }) => {
           </div>
 
           <div>
-            <h4 className="font-heading font-bold uppercase text-sm tracking-widest mb-4">
-              Company
-            </h4>
-            <ul className="space-y-2 font-body text-sm text-white/85">
+            <h4 className="font-heading font-bold uppercase text-sm tracking-widest mb-4">Company</h4>
+            <ul className="space-y-2 font-body text-sm text-white/90">
               {NAV_ITEMS.slice(4).map((i) => (
                 <li key={i.to}>
-                  <Link to={i.to} className="hover:text-[#81C784] transition" data-testid={`footer-${i.testid}`}>
+                  <Link to={i.to} className="hover:text-[#B3C97F] transition-colors" data-testid={`footer-${i.testid}`}>
                     {i.label}
                   </Link>
                 </li>
@@ -183,29 +190,31 @@ export const Layout = ({ children }) => {
           </div>
 
           <div>
-            <h4 className="font-heading font-bold uppercase text-sm tracking-widest mb-4">
-              Contact
-            </h4>
-            <ul className="space-y-3 font-body text-sm text-white/85">
+            <h4 className="font-heading font-bold uppercase text-sm tracking-widest mb-4">Contact</h4>
+            <ul className="space-y-3 font-body text-sm text-white/90">
               <li className="flex items-start gap-2">
-                <MapPin className="w-4 h-4 mt-0.5 text-[#81C784]" />
-                520 The Queensway,<br />Etobicoke, ON M8V 1J7
+                <MapPin className="w-4 h-4 mt-0.5 text-[#B3C97F]" />
+                Etobicoke, Toronto, ON
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 text-[#81C784]" /> (416) 555-0184
+                <Phone className="w-4 h-4 text-[#B3C97F]" />
+                <a href="tel:+14379228301" className="hover:text-[#B3C97F]">(437) 922-8301</a>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="w-4 h-4 text-[#81C784]" /> hello@blandiland.ca
+                <Mail className="w-4 h-4 text-[#B3C97F]" />
+                <a href="mailto:blandilandsscaping@gmail.com" className="hover:text-[#B3C97F] break-all">blandilandsscaping@gmail.com</a>
+              </li>
+              <li className="flex items-center gap-2">
+                <Instagram className="w-4 h-4 text-[#B3C97F]" />
+                <a href="https://www.instagram.com/blandi_land" target="_blank" rel="me noopener" aria-label="Blandi Land on Instagram (@blandi_land)" className="hover:text-[#B3C97F]">@blandi_land</a>
               </li>
             </ul>
           </div>
         </div>
         <div className="border-t border-white/15">
-          <div className="tlb-container py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-body text-white/70">
+          <div className="tlb-container py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-body text-white/80">
             <span>© {new Date().getFullYear()} Blandi Land. All rights reserved.</span>
-            <span className="uppercase tracking-widest text-[#81C784]">
-              Where Every Lawn Gets a Fresh Cut
-            </span>
+            <span className="uppercase tracking-widest text-[#B3C97F]">Landscape Design &amp; Maintenance · Etobicoke</span>
           </div>
         </div>
       </footer>

@@ -8,7 +8,7 @@ const VALUES = [
   { icon: Heart, title: "Customer Satisfaction", desc: "Every interaction is centred on the homeowner. We listen first, then deliver." },
   { icon: ShieldCheck, title: "Reliability", desc: "Show up on time. Do what we said. No excuses, no missed visits." },
   { icon: Briefcase, title: "Professionalism", desc: "Uniformed, insured, and trained crews. Sharp tools and sharper standards." },
-  { icon: Leaf, title: "Sustainability", desc: "Eco-friendly equipment, native plant choices, and community tree planting." },
+  { icon: Leaf, title: "Sustainability", desc: "Native plant choices where they suit the site, and disposal we handle properly. No greenwashing." },
   { icon: Users, title: "Teamwork", desc: "We grow together. Our crew supports one another and shares every win." },
 ];
 
@@ -48,9 +48,9 @@ export default function AboutPage() {
       </section>
 
       {/* Mission & Vision */}
-      <section className="tlb-section bg-[#F6F8F5]" data-testid="mission-vision">
+      <section className="tlb-section bg-[#F1F2ED]" data-testid="mission-vision">
         <div className="tlb-container grid md:grid-cols-2 gap-6">
-          <div className="bg-white border-l-8 border-[#2E7D32] p-10" data-testid="mission-card">
+          <div className="bg-white border-l-8 border-[#476932] p-10" data-testid="mission-card">
             <div className="tlb-eyebrow mb-3">Mission Statement</div>
             <h3 className="font-heading font-bold text-2xl md:text-3xl text-black leading-tight">
               Helping Etobicoke maintain beautiful, healthy, well-kept outdoor spaces.
@@ -62,8 +62,8 @@ export default function AboutPage() {
               skilled employees, and environmentally responsible practices.
             </p>
           </div>
-          <div className="bg-[#2E7D32] text-white p-10" data-testid="vision-card">
-            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[#81C784] font-sub font-semibold mb-3">
+          <div className="bg-[#476932] text-white p-10" data-testid="vision-card">
+            <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.3em] text-[#B3C97F] font-sub font-semibold mb-3">
               Vision Statement
             </div>
             <h3 className="font-heading font-bold text-2xl md:text-3xl leading-tight">
@@ -93,7 +93,7 @@ export default function AboutPage() {
               const Icon = v.icon;
               return (
                 <div key={i} className="tlb-card text-center" data-testid={`value-${i}`}>
-                  <div className="w-14 h-14 bg-[#2E7D32] text-white inline-flex items-center justify-center mx-auto mb-5">
+                  <div className="w-14 h-14 bg-[#476932] text-white inline-flex items-center justify-center mx-auto mb-5">
                     <Icon className="w-7 h-7" />
                   </div>
                   <h3 className="font-sub font-semibold text-lg text-black">{v.title}</h3>
