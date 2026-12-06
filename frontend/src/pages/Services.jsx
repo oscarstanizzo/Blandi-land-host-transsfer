@@ -1,6 +1,9 @@
 import React from "react";
-import { Mail } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Mail, ArrowRight } from "lucide-react";
 import { PageHero } from "../components/PageHero";
+import { SectionHeader } from "../components/SectionHeader";
+import { HardscapeVideo } from "../components/HardscapeVideo";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { Reveal } from "../components/Reveal";
 import { QUOTE_MAILTO } from "../lib/contact";
@@ -19,6 +22,18 @@ const SERVICES = [
   { title: "Lawn overseeding", desc: "Thicker grass, thinner patches filled in, stronger roots. Fall is the right window." },
   { title: "Hedge & cedar trimming", desc: "Shaped, evened out, cleaned up underneath. Overgrown cedars are the fastest-aging thing on a property." },
   { title: "Pest spray", desc: "Treatment for the bugs eating your plantings, applied so it doesn't take the garden with it." },
+  // Added Dec 2026. No set price on purpose: the owner prices it per job.
+  { title: "Hardscaping", desc: "Patios, walkways and stone features, built by the same crew from layout to clean-up. Priced as part of your quote.", link: { to: "#hardscaping", label: "See how we build it" } },
+];
+
+const HARDSCAPE_MAILTO =
+  "mailto:blandilandscaping@gmail.com?subject=Hardscaping%20quote%20%E2%80%94%20Blandi%20Land&body=Hi%20Blandi%20Land%2C%0A%0AI%27d%20like%20a%20hardscaping%20quote.%0A%0AName%3A%0AAddress%20or%20area%3A%0APhone%3A%0AWhat%20I%27m%20thinking%20of%20%28patio%2C%20walkway%2C%20stone%20feature%29%3A%0ARough%20size%3A%0A%0A%28Photos%20of%20the%20space%20help%20a%20lot%20%E2%80%94%20feel%20free%20to%20attach%20a%20few.%29%0A%0AThanks%21%0A";
+
+const HARDSCAPE_STEPS = [
+  { title: "Mark it out.", desc: "We lay out the shape on site with you, so you see exactly where it goes." },
+  { title: "Dig and prep.", desc: "Turf and soil come out and the base goes in." },
+  { title: "Lay the stone.", desc: "Set, cut and fitted by the same crew, start to finish." },
+  { title: "Finish and clean up.", desc: "Joints filled, edges tidied, yard left clean." },
 ];
 
 export default function ServicesPage() {
@@ -26,7 +41,7 @@ export default function ServicesPage() {
     <div data-testid="services-page">
       <PageHero
         eyebrow="Our Services"
-        title="Twelve services. One crew."
+        title="Thirteen services. One crew."
         subtitle="Most jobs are a mix. Tell us what's bothering you about the yard and we'll tell you what it takes."
         image="/photos/mulch-backyard-japanese-maple-1400.jpg"
         testid="services-hero"
@@ -46,10 +61,74 @@ export default function ServicesPage() {
                   </div>
                   <h3 className="mt-3 font-sub font-semibold text-xl text-[#242823]">{s.title}</h3>
                   <p className="mt-3 font-body text-sm text-[#242823]/80 leading-relaxed">{s.desc}</p>
+                  {s.link && (
+                    <Link
+                      to={s.link.to}
+                      className="mt-4 inline-flex items-center gap-1.5 font-sub font-semibold text-sm text-[#476932] border-b-2 border-[#476932] pb-0.5"
+                      data-testid={`service-link-${i}`}
+                    >
+                      {s.link.label} <ArrowRight className="w-4 h-4" />
+                    </Link>
+                  )}
                 </article>
               </Reveal>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* HARDSCAPING — newest service, priced in the quote */}
+      <section
+        id="hardscaping"
+        className="tlb-section bg-[#EEF3E4] border-y border-[#DCE5CB]"
+        data-testid="services-hardscaping"
+      >
+        <div className="tlb-container grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          <div className="lg:col-span-7">
+            <Reveal>
+              <SectionHeader
+                eyebrow="Hardscaping"
+                title="Now building hardscapes."
+                subtitle="Patios, walkways and stone features, built by the same crew that looks after the rest of your yard. Every hardscaping job is priced in your quote: size, materials and site prep all factor in."
+                testid="hardscaping-header"
+              />
+            </Reveal>
+            <ol className="mt-9 space-y-5">
+              {HARDSCAPE_STEPS.map((st, i) => (
+                <Reveal key={st.title} delay={i * 0.07} y={16}>
+                  <li className="flex items-start gap-4">
+                    <span className="flex-shrink-0 w-9 h-9 bg-[#476932] text-white font-heading font-bold inline-flex items-center justify-center">
+                      {i + 1}
+                    </span>
+                    <p className="font-body text-base text-[#242823] leading-relaxed pt-1">
+                      <strong className="font-sub font-semibold">{st.title}</strong> {st.desc}
+                    </p>
+                  </li>
+                </Reveal>
+              ))}
+            </ol>
+            <Reveal delay={0.3}>
+              <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <a
+                  href={HARDSCAPE_MAILTO}
+                  className="tlb-btn-primary tlb-btn-sheen bg-[#B3C97F] text-[#1F2E16] hover:bg-white"
+                  data-testid="hardscaping-quote-btn"
+                >
+                  Add hardscaping to your quote <Mail className="w-4 h-4" />
+                </a>
+                <Link
+                  to="/gallery#hardscaping"
+                  className="tlb-link text-[#476932] inline-flex items-center gap-2 border-b-2 border-[#476932] pb-1"
+                  data-testid="hardscaping-gallery-link"
+                >
+                  See it in the gallery <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            </Reveal>
+          </div>
+          <Reveal className="lg:col-span-5 w-full max-w-[380px] mx-auto" delay={0.1} y={26}>
+            <HardscapeVideo testid="services-hardscape-video" />
+          </Reveal>
         </div>
       </section>
 

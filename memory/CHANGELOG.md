@@ -1,5 +1,30 @@
 # Changelog
 
+## 2026-12-06 — Hardscaping, Google reviews row, project preview
+
+- **New service: Hardscaping** (13th card on Services, with a "See how we build
+  it" link to a new `#hardscaping` section: four steps, the clip, "Add
+  hardscaping to your quote" mailto, link to the gallery). No set price: the
+  owner prices it per job, "priced in your quote".
+- **Stats**: 100+ → **250+** clients, 12 → **13** services (Home and the static
+  shell in `public/index.html`). "Twelve services" → "Thirteen services",
+  "See all 13 services". Hero line and meta description mention hardscaping.
+- **Home: Project preview** (`components/ProjectPreview.jsx`) under the
+  featured project (which is unchanged): the first hardscape clip plus two
+  photos of the finished slab patio.
+- **Reviews**: 11 real Google reviews, verbatim, names shortened to first name +
+  last initial, shown in a sideways scrolling row (arrows, swipe, mouse drag,
+  arrow keys, "Read more" on long ones). "21 Google reviews" per the owner.
+- **Gallery**: new Hardscaping group first (clip + 2 photos, `#hardscaping`).
+- **Video** `photos/hardscape-first-project.mp4`: self-hosted copy of the
+  Instagram reel, trimmed, 540px, sound removed (the reel's music is not ours).
+  Plays muted on its own only while on screen; pause button; reduced-motion
+  visitors get the poster and press play.
+- Photos have EXIF/GPS stripped. `-2000.jpg` variants are copies of `-1400`
+  (source is only 1122px wide), matching how other short photos are mapped.
+- `Layout.jsx`: links with a `#section` now land on that section (they used to
+  always jump to the top of the page).
+
 ## 2026-06-23 — Invented content removed, real project photos added, LCP fixed
 
 ### Pages

@@ -27,6 +27,8 @@ const REAL_WIDTHS = {
   "front-beds-hostas-river-rock":    { 600: 600, 1000: 1000, 1400: 1400, 2000: 2000 },
   "noah-loaded-bin":                 { 600: 450, 1000: 750, 1400: 1050, 2000: 1500 },
   "cedars-rock-strip-hostas":        { 600: 600, 1000: 1000, 1400: 1119, 2000: 1119 },
+  "hardscape-patio-finished":        { 600: 600, 1000: 1000, 1400: 1122, 2000: 1122 },
+  "hardscape-patio-wide":            { 600: 600, 1000: 1000, 1400: 1122, 2000: 1122 },
 };
 
 const REAL_HEIGHTS = {
@@ -54,6 +56,8 @@ const REAL_HEIGHTS = {
   "front-beds-hostas-river-rock":    1096,
   "noah-loaded-bin":                 2000,
   "cedars-rock-strip-hostas":        848,
+  "hardscape-patio-finished":        1402,
+  "hardscape-patio-wide":            1402,
 };
 
 /**

@@ -3,12 +3,23 @@ import { PageHero } from "../components/PageHero";
 import { SectionHeader } from "../components/SectionHeader";
 import { ResponsiveImage } from "../components/ResponsiveImage";
 import { Reveal } from "../components/Reveal";
+import { HardscapeVideo } from "../components/HardscapeVideo";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 
 // Real photos only — every file in /public/photos was supplied by the owner.
 // The two "backyard-transformation-*" files are reserved for the Home
 // before/after slider and intentionally NOT duplicated here.
 const GROUPS = [
+  {
+    // Newest service. The clip plays inline; only the photos open in the viewer.
+    id: "hardscaping",
+    heading: "Hardscaping",
+    video: true,
+    items: [
+      { name: "hardscape-patio-finished", alt: "After: finished patio of large grey slabs, edged in river rock along a stained wood fence." },
+      { name: "hardscape-patio-wide",     alt: "After: the new slab patio in the corner of the yard from across the lawn, river rock border and maple tree behind." },
+    ],
+  },
   {
     heading: "Featured project — before & after",
     items: [
@@ -127,13 +138,46 @@ export default function GalleryPage() {
       <section className="tlb-section bg-[#FCFCFA]" data-testid="gallery-grid-section">
         <div className="tlb-container space-y-16 md:space-y-24">
           {GROUPS.map((group, gi) => (
-            <div key={group.heading} data-testid={`gallery-group-${gi}`}>
+            <div
+              key={group.heading}
+              id={group.id}
+              data-testid={`gallery-group-${gi}`}
+            >
               <Reveal>
                 <SectionHeader
-                  eyebrow={`${group.items.length} ${group.items.length === 1 ? "photo" : "photos"}`}
+                  eyebrow={`${group.video ? "1 video · " : ""}${group.items.length} ${group.items.length === 1 ? "photo" : "photos"}`}
                   title={group.heading}
                 />
               </Reveal>
+              {group.video ? (
+                <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8 items-start">
+                  <Reveal className="col-span-2 md:col-span-1 w-full max-w-[380px] mx-auto md:max-w-none" y={22}>
+                    <HardscapeVideo testid="gallery-hardscape-video" />
+                  </Reveal>
+                  {group.items.map((img, ii) => {
+                    const flatIdx = FLAT_INDEX.get(img);
+                    return (
+                      <Reveal key={img.name} delay={(ii + 1) * 0.09} y={22}>
+                        <button
+                          type="button"
+                          onClick={(e) => openAt(flatIdx, e.currentTarget)}
+                          className="group relative block w-full aspect-[9/16] overflow-hidden bg-[#F1F2ED] border border-[#E2E4DD]"
+                          data-testid={`gallery-item-${flatIdx}`}
+                          aria-label={`Open photo: ${img.alt}`}
+                        >
+                          <ResponsiveImage
+                            name={img.name}
+                            alt={img.alt}
+                            sizes="(max-width: 768px) 50vw, 33vw"
+                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]"
+                          />
+                          <span className="tlb-spotlight opacity-0 group-hover:opacity-100 transition-opacity duration-500" aria-hidden="true" />
+                        </button>
+                      </Reveal>
+                    );
+                  })}
+                </div>
+              ) : (
               <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4 mt-8">
                 {group.items.map((img, ii) => {
                   const flatIdx = FLAT_INDEX.get(img);
@@ -158,6 +202,7 @@ export default function GalleryPage() {
                   );
                 })}
               </div>
+              )}
             </div>
           ))}
         </div>

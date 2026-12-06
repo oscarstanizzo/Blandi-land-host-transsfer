@@ -6,11 +6,9 @@ import BeforeAfterSlider from "../components/BeforeAfterSlider";
 import { SectionHeader } from "../components/SectionHeader";
 import { Reveal } from "../components/Reveal";
 import { FeaturedProject } from "../components/FeaturedProject";
+import { ProjectPreview } from "../components/ProjectPreview";
 import { Reviews } from "../components/Reviews";
 import { QUOTE_MAILTO } from "../lib/contact";
-// Reviews component is parked in components/Reviews.jsx and intentionally
-// NOT rendered — it stays out of the page until real Google reviews are
-// supplied by the owner. No placeholder cards, no sample testimonials.
 
 
 export default function HomePage() {
@@ -55,7 +53,7 @@ export default function HomePage() {
               className="mt-7 font-body text-base md:text-lg text-white/90 max-w-xl leading-relaxed"
               data-testid="hero-subtitle"
             >
-              Cleanups, mulch, planting, sod, stone and staining — done properly all over Toronto.
+              Cleanups, mulch, planting, sod, stone, staining and hardscaping — done properly all over Toronto.
               Real crew, real photos, real work.
             </p>
 
@@ -102,8 +100,8 @@ export default function HomePage() {
         <div className="tlb-container grid grid-cols-1 sm:grid-cols-3 gap-6 py-8 text-center sm:text-left">
           {[
             { v: "3 yrs", l: "Combined crew experience" },
-            { v: "100+", l: "Clients served all over Toronto" },
-            { v: "12", l: "Services offered" },
+            { v: "250+", l: "Clients served all over Toronto" },
+            { v: "13", l: "Services offered" },
           ].map((s) => (
             <div key={s.l}>
               <div className="font-heading font-extrabold text-3xl text-[#B3C97F]">{s.v}</div>
@@ -151,7 +149,7 @@ export default function HomePage() {
                   className="tlb-link text-[#476932] inline-flex items-center gap-2 border-b-2 border-[#476932] pb-1"
                   data-testid="promo-services-link"
                 >
-                  See all 12 services <ArrowRight className="w-4 h-4" />
+                  See all 13 services <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>
             </Reveal>
@@ -189,6 +187,9 @@ export default function HomePage() {
 
       {/* FEATURED PROJECT — owner's most notable job to date */}
       <FeaturedProject />
+
+      {/* PROJECT PREVIEW — current jobs, starting with the first hardscape */}
+      <ProjectPreview />
 
       {/* REVIEWS — real reviews only. See the note in components/Reviews.jsx. */}
       <Reviews />

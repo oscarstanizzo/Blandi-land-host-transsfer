@@ -26,9 +26,29 @@ export const Layout = ({ children }) => {
 
   useEffect(() => {
     setMobileOpen(false);
-    if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
-    else window.scrollTo(0, 0);
-  }, [location.pathname]);
+    const id = location.hash ? decodeURIComponent(location.hash.slice(1)) : "";
+    if (!id) {
+      if (window.__lenis) window.__lenis.scrollTo(0, { immediate: true });
+      else window.scrollTo(0, 0);
+      return;
+    }
+    // Links like /services#hardscaping: wait for the page to render, then
+    // land on the section, clear of the sticky header.
+    let tries = 0;
+    let timer;
+    const seek = () => {
+      const el = document.getElementById(id);
+      if (!el) {
+        if (tries++ < 20) timer = setTimeout(seek, 50);
+        return;
+      }
+      const y = el.getBoundingClientRect().top + window.scrollY - 96;
+      if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true });
+      else window.scrollTo(0, y);
+    };
+    seek();
+    return () => clearTimeout(timer);
+  }, [location.pathname, location.hash]);
 
   useEffect(() => {
     document.documentElement.classList.toggle("menu-open", mobileOpen);

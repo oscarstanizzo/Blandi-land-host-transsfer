@@ -282,3 +282,35 @@ body {
         border-bottom-color: inherit;
     }
 }
+
+/* Reviews row (components/Reviews.jsx): 3 cards across on desktop, 2 on
+   tablet, one-and-a-peek on phones so it reads as swipeable. */
+.reviews-rail {
+    scroll-padding-inline: 4px;
+    scrollbar-width: thin;
+    scrollbar-color: #B3C97F transparent;
+    overscroll-behavior-x: contain;
+    cursor: grab;
+}
+.reviews-rail.is-drag {
+    cursor: grabbing;
+    scroll-snap-type: none;
+    user-select: none;
+}
+.reviews-rail:focus-visible {
+    outline: 3px solid #B3C97F;
+    outline-offset: 4px;
+}
+.review-card {
+    width: 82%;
+    min-width: 0;
+}
+@media (min-width: 640px) {
+    .review-card { width: calc((100% - 20px) / 2); }
+}
+@media (min-width: 1100px) {
+    .review-card { width: calc((100% - 40px) / 3); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .reviews-rail { scroll-behavior: auto; }
+}
